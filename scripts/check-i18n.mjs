@@ -7,10 +7,13 @@
  *  3. every t("...") / $t("...") key used in src/ exists in en-US
  *  4. every message compiles with @intlify/message-compiler without errors
  *
+ * --report [--diff-base <ref>] prints a markdown report instead (always exit 0).
+ *
  * With --locale only that locale is compared against en-US (faster feedback
  * while translating); the src usage check (3) always runs against en-US.
  */
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { baseCompile } from "@intlify/message-compiler";
@@ -134,6 +137,69 @@ for (const file of walk(path.join(root, "src"), [])) {
       err(`${path.relative(root, file).replace(/\\/g, "/")}:${line}: key not in ${BASE}: ${m[2]}`);
     }
   }
+}
+
+/*
+ * --report [--diff-base <ref>]: print a markdown report to stdout and exit 0
+ * (used by upstream-watch). Lists the problems above plus, when --diff-base is
+ * given, lines added since <ref> under src/ that look like hardcoded UI text
+ * (not going through t()/$t()). The hardcoded scan is a heuristic.
+ */
+function hardcodedCandidates(ref) {
+  const diff = execFileSync("git", ["diff", "-U0", "--no-color", ref, "--", "src"], {
+    cwd: root,
+    encoding: "utf8",
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  const attrRe = /(?<![:@#\w.-])(?:label|title|placeholder|hint|caption|tooltip|aria-label|description)="([^"{}]*[A-Za-z]{2,}[^"{}]*)"/g;
+  const textRe = />([^<>{}"]*[A-Za-z]{3,}[^<>{}"]*)</g;
+  const propRe = /\b(?:message|caption|label|title|tooltip)\s*:\s*(["'`])([^"'`$\\]*[A-Za-z]{3,}[^"'`$\\]*)\1/g;
+  const out = [];
+  let file = null;
+  let line = 0;
+  for (const l of diff.split("\n")) {
+    if (l.startsWith("+++ ")) {
+      file = l.startsWith("+++ b/") ? l.slice(6) : null;
+      if (file && (!/\.(vue|ts|js)$/.test(file) || file.startsWith("src/i18n/locales/"))) file = null;
+    } else if (l.startsWith("@@")) {
+      const m = /\+(\d+)/.exec(l);
+      line = m ? Number(m[1]) : 0;
+    } else if (l.startsWith("+") && file) {
+      const text = l.slice(1);
+      if (!/\$?\bt[ce]?\(/.test(text) && !/^\s*(\/\/|\*|\/\*|<!--)/.test(text)) {
+        const hits = [];
+        if (file.endsWith(".vue")) {
+          for (const m of text.matchAll(attrRe)) hits.push(m[1]);
+          for (const m of text.matchAll(textRe)) hits.push(m[1].trim());
+        }
+        for (const m of text.matchAll(propRe)) hits.push(m[2]);
+        for (const h of new Set(hits)) if (h) out.push(`${file}:${line}  ${h.replace(/`/g, "'")}`);
+      }
+      line++;
+    }
+  }
+  return out;
+}
+
+if (args.includes("--report")) {
+  const refIdx = args.indexOf("--diff-base");
+  const ref = refIdx >= 0 ? args[refIdx + 1] : null;
+  const rep = [];
+  rep.push(`### 缺漏／不一致的 key（${errors.length}）`);
+  rep.push(errors.length ? "```\n" + errors.slice(0, 100).join("\n") + (errors.length > 100 ? `\n... 另外 ${errors.length - 100} 筆` : "") + "\n```" : "無。");
+  if (ref) {
+    let cands = [];
+    let note = "";
+    try {
+      cands = hardcodedCandidates(ref);
+    } catch (e) {
+      note = `（無法與 ${ref} 比對：${String(e.message).split("\n")[0]}）`;
+    }
+    rep.push("", `### 疑似未走 \`$t\` 的新字串（${cands.length}，啟發式，需人工確認）${note}`);
+    rep.push(cands.length ? "```\n" + cands.slice(0, 150).join("\n") + (cands.length > 150 ? `\n... 另外 ${cands.length - 150} 筆` : "") + "\n```" : "無。");
+  }
+  console.log(rep.join("\n"));
+  process.exit(0);
 }
 
 if (errors.length) {
