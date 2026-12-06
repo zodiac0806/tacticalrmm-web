@@ -13,7 +13,10 @@ body
   overflow-y: hidden
 
 a
-  color: #1976D2
+  color: $primary
+
+body.body--dark a
+  color: #8DB4F0
 
 .tbl-sticky
   thead tr th
@@ -68,13 +71,13 @@ a
   .q-table__top,
   .q-table__bottom,
   thead tr:first-child th
-    background-color: #f5f4f2
+    background-color: #EEF2F7
 
 .table-bgcolor-dark
   .q-table__top,
   .q-table__bottom,
   thead tr:first-child th
-    background-color: #1d1d1d
+    background-color: #232936
 
 .bg-dark
   background-color: --q-page-dark
@@ -83,10 +86,10 @@ a
   background-color: #ffffff
 
 .highlight
-  background-color: #c9e6ff
+  background-color: #DCE9F8
 
 .highlight-dark
-  background-color: #404040
+  background-color: #2B3447
 
 .action-completed
   background-color: $positive
