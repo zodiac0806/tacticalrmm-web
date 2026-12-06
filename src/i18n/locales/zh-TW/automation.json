@@ -1,0 +1,165 @@
+{
+  "tabs": {
+    "checks": "檢查",
+    "tasks": "工作"
+  },
+  "seeStatus": "檢視狀態",
+  "alerts": {
+    "smsAlert": "SMS 警示",
+    "emailAlert": "電子郵件警示",
+    "dashboardAlert": "儀表板警示",
+    "alertsEnabled": "已啟用{type}警示",
+    "alertsDisabled": "已停用{type}警示",
+    "types": {
+      "text": "簡訊",
+      "email": "電子郵件",
+      "dashboard": "儀表板"
+    }
+  },
+  "manager": {
+    "title": "自動化管理員",
+    "new": "新增",
+    "policyOverview": "原則概觀",
+    "noPolicies": "沒有原則",
+    "enablePolicy": "啟用原則",
+    "enforcePolicyTooltip": "強制套用原則（將覆寫代理程式的工作／檢查）",
+    "showRelations": "顯示關聯",
+    "policyExclusions": "原則排除項目",
+    "defaultServer": "預設伺服器",
+    "defaultWorkstation": "預設工作站",
+    "showRelationsCount": "顯示關聯（{count}）",
+    "showExclusionsCount": "顯示原則排除項目（{count}）",
+    "copyTooltip": "建立此原則的複本",
+    "columns": {
+      "active": "使用中",
+      "enforced": "強制套用",
+      "relations": "關聯",
+      "exclusions": "排除項目",
+      "patchPolicy": "修補程式原則",
+      "alertTemplate": "警示範本"
+    },
+    "deleteTitle": "確定要刪除原則嗎？",
+    "notify": {
+      "deleted": "原則已刪除！",
+      "enabled": "原則已成功啟用",
+      "disabled": "原則已成功停用",
+      "enforced": "原則已成功強制套用",
+      "enforcementDisabled": "已停用原則強制套用"
+    },
+    "editPatchPolicy": "編輯修補程式原則",
+    "addPatchPolicy": "新增修補程式原則",
+    "modifyPatchPolicy": "修改修補程式原則",
+    "createPatchPolicy": "建立修補程式原則",
+    "modifyAlertTemplate": "修改警示範本",
+    "assignAlertTemplate": "指派警示範本"
+  },
+  "overview": {
+    "title": "原則概觀",
+    "serversPolicy": "{name}（伺服器）",
+    "serversPolicyDisabled": "{name}（伺服器）（已停用）",
+    "workstationsPolicy": "{name}（工作站）",
+    "workstationsPolicyDisabled": "{name}（工作站）（已停用）"
+  },
+  "checksTab": {
+    "selectPolicy": "按一下原則以檢視檢查",
+    "noChecks": "此原則尚未新增任何檢查",
+    "tasksCount": "{count} 個工作",
+    "columns": {
+      "assignedTasks": "已指派的工作"
+    },
+    "deleteTitle": "確定要刪除{type}檢查嗎？",
+    "notify": {
+      "deleted": "檢查已刪除！"
+    }
+  },
+  "tasksTab": {
+    "addTask": "新增工作",
+    "selectPolicy": "按一下原則以檢視工作",
+    "noTasks": "此原則尚未新增任何工作",
+    "collectorTask": "收集器工作",
+    "collectorTooltip": "此工作會更新代理程式上的自訂欄位",
+    "runTaskNow": "立即執行工作",
+    "columns": {
+      "collector": "收集器",
+      "schedule": "排程",
+      "moreInfo": "更多資訊",
+      "assignedCheck": "已指派的檢查"
+    },
+    "notify": {
+      "runDisabled": "工作已停用，無法執行。請先啟用。",
+      "initiated": "已在所有受影響的代理程式上啟動工作",
+      "deleted": "工作已成功刪除"
+    },
+    "runConfirm": "執行 {name} 工作",
+    "deleteConfirm": "刪除 {name} 工作"
+  },
+  "policyStatus": {
+    "menuItem": "原則狀態",
+    "title": "{name} 狀態",
+    "noAgents": "此原則中沒有代理程式",
+    "sync": {
+      "awaitingFirst": "等待首次同步",
+      "notSynced": "將在代理程式下次報到時同步",
+      "synced": "已與代理程式同步",
+      "pendingDeletion": "等待在代理程式上刪除",
+      "initial": "等待在代理程式上建立工作"
+    },
+    "output": "輸出",
+    "awaitingOutput": "等待輸出",
+    "never": "從未",
+    "columns": {
+      "dateTime": "日期／時間"
+    }
+  },
+  "policyAdd": {
+    "title": "編輯指派給{type}的原則",
+    "types": {
+      "agent": "代理程式",
+      "site": "站點",
+      "client": "用戶端"
+    },
+    "serverPolicy": "伺服器原則",
+    "workstationPolicy": "工作站原則",
+    "policy": "原則",
+    "blockInheritance": "封鎖原則繼承",
+    "blockInheritanceTooltip": {
+      "agent": "此代理程式不會繼承上層原則",
+      "site": "此站點不會繼承上層原則",
+      "client": "此用戶端不會繼承上層原則"
+    },
+    "noPolicies": "尚未設定任何自動化原則。請前往「設定」>「自動化管理員」",
+    "notify": {
+      "updated": "原則已成功更新！"
+    }
+  },
+  "exclusions": {
+    "title": "{name} 的原則排除項目",
+    "excludedClients": "已排除的用戶端",
+    "excludedSites": "已排除的站點",
+    "excludedAgents": "已排除的代理程式",
+    "notify": {
+      "added": "已新增原則排除項目"
+    }
+  },
+  "policyForm": {
+    "copyNotice": "您正在將原則 {name} 的檢查與工作複製到新原則。",
+    "name": "名稱：",
+    "description": "說明：",
+    "active": "使用中：",
+    "enforced": "強制套用：",
+    "required": "*必填",
+    "editTitle": "編輯原則",
+    "addTitle": "新增原則",
+    "notify": {
+      "edited": "原則已編輯！",
+      "added": "原則已新增。現在可以新增工作與檢查了！"
+    }
+  },
+  "relations": {
+    "title": "{name} 關聯",
+    "defaultServer": "此原則已設為預設伺服器原則。",
+    "defaultWorkstation": "此原則已設為預設工作站原則。",
+    "appliedToServers": "已套用至伺服器",
+    "appliedToWorkstations": "已套用至工作站"
+  }
+}

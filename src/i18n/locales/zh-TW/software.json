@@ -1,0 +1,15 @@
+{
+  "install": {
+    "title": "安裝軟體",
+    "install": "安裝",
+    "confirm": "確定要安裝 {name} 嗎？"
+  },
+  "uninstall": {
+    "title": "正在解除安裝 {name}",
+    "confirmCommand": "確認或編輯解除安裝命令：",
+    "timeoutSeconds": "逾時（秒）",
+    "timeoutRequired": "必須填寫逾時",
+    "runAsUser": "以使用者身分執行",
+    "uninstall": "解除安裝"
+  }
+}

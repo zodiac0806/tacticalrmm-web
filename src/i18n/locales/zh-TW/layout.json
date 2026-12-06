@@ -1,0 +1,23 @@
+{
+  "outdated": "您正在檢視此頁面的過期版本。",
+  "license": {
+    "inactive": "您的授權目前處於停用狀態，通常是付款問題所致。",
+    "updatePayment": "若要恢復存取，請更新您的付款方式。",
+    "cancelled": "若您是有意取消贊助，可以移除授權金鑰，即不再顯示此訊息。",
+    "help": "如需協助，請聯絡我們的支援團隊："
+  },
+  "backToDashboard": "返回儀表板",
+  "updateAvailable": "有可用的 v{version}",
+  "certExpires": "SSL 憑證將於 {days} 天後到期",
+  "agentCount": "代理程式數量",
+  "servers": "伺服器",
+  "workstations": "工作站",
+  "total": "總計：{count}",
+  "offline": "離線：{count}",
+  "preferences": "偏好設定",
+  "account": "帳戶",
+  "resetPassword": "重設密碼",
+  "reset2fa": "重設 2FA",
+  "reset2faConfirm": "確定要重設您的 2FA 權杖嗎？",
+  "logout": "登出"
+}

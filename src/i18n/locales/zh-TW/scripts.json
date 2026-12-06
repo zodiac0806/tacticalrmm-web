@@ -1,0 +1,104 @@
+{
+  "validation": {
+    "required": "*必填",
+    "minTimeout": "最小值為 5"
+  },
+  "shared": {
+    "generateScript": "產生指令碼",
+    "shellType": "Shell類型",
+    "category": "分類",
+    "supportedPlatforms": "支援的平台（留空表示全部支援）",
+    "askChatGPT": "告訴 ChatGPT 您需要什麼！",
+    "codeThat": "{lang} 程式碼，其功能為 "
+  },
+  "scriptForm": {
+    "shebangWarning": "Linux／Mac 上的 Shell／Python 指令碼，開頭需要 shebang，例如 {bash} 或 {python}",
+    "shebangWarningHint": "加上後即可消除此警告。若為 Windows 請忽略。",
+    "scriptArgs": "指令碼引數（輸入每個引數後按 Enter）",
+    "timeoutSeconds": "逾時（秒）",
+    "syntax": "語法",
+    "runAsUser": "以使用者身分執行（僅限 Windows）",
+    "runAsUserTooltip": "在指令碼模型上設定此值，會一律覆寫介面中所有「以使用者身分執行」核取方塊，並強制此指令碼一律在已登入使用者的環境中執行。若沒有使用者登入，指令碼將以 SYSTEM 身分執行。",
+    "agentToTest": "用來執行測試指令碼的代理程式",
+    "testScript": "測試指令碼",
+    "testOnServer": "在 Tactical 伺服器上測試",
+    "testOnServerTitle": "在 Tactical RMM 本機 Linux 伺服器上執行。",
+    "testOnServerDesc": "僅會使用可用的直譯器或框架。",
+    "example": "範例：",
+    "testOnServerExample": "PowerShell 指令碼需要系統已安裝 PowerShell。",
+    "viewing": "檢視 {name}",
+    "copying": "複製 {name}",
+    "editing": "編輯 {name}",
+    "adding": "新增指令碼",
+    "copyName": "（複本）{name}",
+    "shebangRequired": "指令碼開頭必須有 shebang 以指定直譯器路徑。請確認指令碼以 shebang 行開頭。",
+    "unsavedChanges": "有尚未儲存的變更。確定要關閉嗎？"
+  },
+  "scriptManager": {
+    "title": "指令碼管理員",
+    "new": "新增",
+    "newScript": "新增指令碼",
+    "uploadScript": "上傳指令碼",
+    "scriptSnippets": "指令碼片段",
+    "folderView": "資料夾檢視",
+    "tableView": "表格檢視",
+    "hideCommunityScripts": "隱藏社群指令碼",
+    "showCommunityScripts": "顯示社群指令碼",
+    "hideHiddenScripts": "隱藏已隱藏的指令碼",
+    "showHiddenScripts": "顯示已隱藏的指令碼",
+    "noScriptsFound": "找不到指令碼",
+    "viewCode": "檢視程式碼",
+    "clone": "複製",
+    "removeFavorite": "從我的最愛移除",
+    "addFavorite": "加入我的最愛",
+    "downloadScript": "下載指令碼",
+    "showScript": "顯示指令碼",
+    "hideScript": "隱藏指令碼",
+    "unassigned": "未指派",
+    "columns": {
+      "favorites": "我的最愛",
+      "shell": "Shell",
+      "platforms": "平台",
+      "defaultArgs": "預設引數",
+      "category": "分類",
+      "defaultTimeout": "預設逾時（秒）"
+    },
+    "notify": {
+      "favorited": "指令碼已加入我的最愛！",
+      "unfavorited": "指令碼已從我的最愛移除！",
+      "hidden": "指令碼已隱藏！",
+      "unhidden": "指令碼已取消隱藏！"
+    },
+    "deleteConfirm": "確定要刪除指令碼：{name} 嗎？"
+  },
+  "copyClip": {
+    "copyToClipboard": "複製到剪貼簿"
+  },
+  "snippetForm": {
+    "editing": "編輯 {name}",
+    "adding": "新增指令碼片段"
+  },
+  "snippets": {
+    "title": "指令碼片段",
+    "new": "新增",
+    "deleteConfirm": "確定要刪除指令碼片段：{name} 嗎？"
+  },
+  "upload": {
+    "title": "新增指令碼",
+    "categoryHint": "新增值時請按 Enter 或 Tab",
+    "scriptUpload": "指令碼上傳",
+    "scriptArgs": "指令碼引數",
+    "scriptArgsPlaceholder": "（輸入每個引數後按 Enter）",
+    "envVars": "環境變數",
+    "envVarsPlaceholder": "（輸入每組 key=value 後按 Enter）",
+    "defaultTimeout": "預設逾時"
+  },
+  "testScript": {
+    "title": "指令碼測試",
+    "runTime": "執行時間：",
+    "seconds": "{n} 秒",
+    "returnCode": "傳回碼：",
+    "stdout": "標準輸出",
+    "stderr": "標準錯誤"
+  }
+}

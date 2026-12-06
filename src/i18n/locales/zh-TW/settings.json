@@ -1,0 +1,314 @@
+{
+  "core": {
+    "title": "全域設定",
+    "tabs": {
+      "general": "一般",
+      "emailAlerts": "電子郵件警示",
+      "smsAlerts": "SMS 警示",
+      "customFields": "自訂欄位",
+      "keyStore": "金鑰儲存區",
+      "urlActions": "URL 動作",
+      "webhooks": "Webhook",
+      "retention": "保留期限",
+      "apiKeys": "API Key",
+      "sso": "單一登入（SSO）",
+      "schedules": "排程"
+    },
+    "zeroDisables": "將此值設為 0 即停用此功能",
+    "recipients": "收件者",
+    "noRecipients": "沒有收件者",
+    "usernameLabel": "使用者名稱：",
+    "passwordLabel": "密碼：",
+    "general": {
+      "agentAutoUpdate": "啟用代理程式自動更新",
+      "agentAutoUpdateTooltip": "每小時的第 35 分鐘執行",
+      "serverScripts": "啟用伺服器端指令碼",
+      "serverScriptsTooltip": "允許在 TRMM 伺服器上執行指令碼，用於警示失敗／解除時的動作",
+      "webTerminal": "啟用網頁終端機",
+      "webTerminalTooltip": "啟用網頁終端機",
+      "defaultTimezone": "代理程式預設時區：",
+      "defaultDateFormat": "預設日期格式：",
+      "dateFormatTooltip": "按一下以查看格式選項",
+      "defaultServerPolicy": "預設伺服器原則：",
+      "defaultWorkstationPolicy": "預設工作站原則：",
+      "defaultAlertTemplate": "預設警示範本：",
+      "receiveNotificationsOn": "接收通知的類型：",
+      "infoAlerts": "資訊警示",
+      "warningAlerts": "警告警示",
+      "agentDebugLevel": "代理程式偵錯等級：",
+      "clearFaultsDays": "清除超過下列天數未回報的代理程式上的故障（天）：",
+      "minimumZero": "最小值為 0",
+      "terminalExperience": "終端機體驗",
+      "useNewTerminal": "使用新版終端機",
+      "useLegacyTerminal": "使用舊版終端機",
+      "windowsDefaultTerminal": "Windows 預設終端機",
+      "linuxDefaultTerminal": "Linux 預設終端機",
+      "macosDefaultTerminal": "macOS 預設終端機",
+      "custom": "自訂",
+      "customShellPath": "輸入自訂 Shell 路徑",
+      "customShellPathExample": "輸入自訂 Shell 路徑（例如 {example}）",
+      "resetPatchPolicy": "重設代理程式上的修補程式原則：",
+      "fileBrowserExperience": "檔案瀏覽器體驗",
+      "useNewFileBrowser": "使用新版檔案瀏覽器",
+      "useLegacyFileBrowser": "使用舊版檔案瀏覽器"
+    },
+    "logLevels": {
+      "info": "資訊",
+      "warning": "警告",
+      "error": "錯誤",
+      "critical": "嚴重"
+    },
+    "email": {
+      "routing": "電子郵件警示路由",
+      "addEmails": "新增電子郵件",
+      "addEmail": "新增電子郵件",
+      "smtpSettings": "SMTP 設定",
+      "fromEmail": "寄件者電子郵件：",
+      "invalidEmail": "電子郵件無效",
+      "fromName": "寄件者名稱：",
+      "host": "主機：",
+      "port": "連接埠：",
+      "invalidPort": "連接埠無效",
+      "requiresAuth": "我的伺服器需要驗證",
+      "saveAndTest": "儲存並測試電子郵件",
+      "sendingTest": "正在傳送測試電子郵件…"
+    },
+    "sms": {
+      "routing": "SMS 警示路由",
+      "addNumbers": "新增號碼",
+      "addNumber": "新增號碼",
+      "twilioSettings": "Twilio 設定",
+      "twilioNumber": "Twilio 號碼：",
+      "twilioAccountSid": "Twilio Account SID：",
+      "twilioAuthToken": "Twilio Auth Token：",
+      "saveAndTest": "儲存並測試 SMS",
+      "sendingTest": "正在傳送測試 SMS…",
+      "e164Help": "請使用 E.164 格式：必須包含 <b>+</b> 符號與<span class='text-red'>國碼</span>，後面接<span class='text-green'>電話號碼</span>，例如 <b>+<span class='text-red'>1</span><span class='text-green'>2131231234</span></b>"
+    },
+    "mesh": {
+      "title": "MeshCentral 設定",
+      "usernameLowercase": "使用者名稱必須全部為小寫",
+      "site": "Mesh 站點：",
+      "token": "Mesh 權杖：",
+      "deviceGroup": "Mesh 裝置群組名稱：",
+      "syncPerms": "將 Mesh 權限與 TRMM 同步：",
+      "syncPermsTooltip": "建議保持啟用此選項；否則所有 TRMM 使用者在 MeshCentral 中都將擁有完整權限，與其在 TRMM 中的權限無關。",
+      "companyName": "公司名稱：",
+      "companyNameTooltip": "在此填入公司名稱，遠端控制工作階段中顯示的使用者全名後面會附加該名稱，例如：'John Doe - Amidaware Inc.'",
+      "syncConfirm": "此作業會在背景執行，可能需要數分鐘才能完成，並且視您的硬體與代理程式數量而定，可能會大量佔用 CPU／磁碟。請預留足夠時間讓同步完整完成。"
+    },
+    "retention": {
+      "checkHistory": "檢查歷程記錄（天）：",
+      "resolvedAlerts": "已解除的警示（天）：",
+      "agentHistory": "代理程式歷程記錄（天）：",
+      "debugLogs": "偵錯記錄（天）：",
+      "auditLogs": "稽核記錄（天）：",
+      "reportHistory": "報表歷程記錄（天）："
+    },
+    "notify": {
+      "edited": "設定已編輯！"
+    }
+  },
+  "codeSign": {
+    "title": "程式碼簽章",
+    "signAll": "對所有代理程式進行程式碼簽章",
+    "signAllTooltip": "強制所有現有的代理程式更新為已簽章版本",
+    "token": "權杖：",
+    "tokenRequired": "必須填寫權杖",
+    "deleted": "權杖已刪除！",
+    "deleteConfirm": "確定要刪除權杖嗎？"
+  },
+  "customFields": {
+    "title": "自訂欄位",
+    "add": "新增自訂欄位",
+    "noData": "沒有自訂欄位",
+    "columns": {
+      "type": "欄位類型",
+      "hideInUi": "在介面中隱藏",
+      "hideInSummary": "在摘要索引標籤中隱藏",
+      "defaultValue": "預設值",
+      "required": "必填"
+    },
+    "deleteConfirm": "確定要刪除自訂欄位 {name} 嗎？",
+    "deleted": "自訂欄位 {name} 已刪除！",
+    "form": {
+      "target": "目標",
+      "inputOptions": "輸入選項（輸入每個選項後按 Enter）",
+      "defaultValues": "預設值",
+      "hideInDashboard": "在儀表板中隱藏",
+      "types": {
+        "text": "文字",
+        "number": "數字",
+        "single": "下拉式選單（單選）",
+        "multiple": "下拉式選單（多選）",
+        "datetime": "日期時間",
+        "checkbox": "核取方塊"
+      },
+      "editTitle": "編輯自訂欄位",
+      "addTitle": "新增自訂欄位",
+      "defaultRequired": "必填欄位必須設定預設值",
+      "edited": "自訂欄位已編輯！",
+      "added": "自訂欄位已新增！"
+    }
+  },
+  "required": "*必填",
+  "keyStore": {
+    "value": "值",
+    "editTitle": "編輯全域金鑰",
+    "addTitle": "新增全域金鑰",
+    "edited": "金鑰已編輯！",
+    "added": "金鑰已新增！",
+    "title": "全域金鑰儲存區",
+    "showValues": "顯示值",
+    "hideValues": "隱藏值",
+    "addKey": "新增金鑰",
+    "noData": "尚未新增任何金鑰",
+    "deleteConfirm": "確定要刪除金鑰：{name} 嗎？",
+    "deleted": "金鑰：{name} 已刪除！"
+  },
+  "resetPatchPolicy": {
+    "title": "重設代理程式修補程式原則",
+    "description": "重設特定用戶端或站點中代理程式的修補程式原則。用戶端與站點也可以留空，以重設所有代理程式的修補程式原則。（可能需要一些時間）",
+    "clearAll": "清除所有代理程式的原則",
+    "clear": "清除原則"
+  },
+  "urlActions": {
+    "test": {
+      "title": "正在測試 {name}",
+      "body": "本文",
+      "response": "回應"
+    },
+    "editUrlAction": "編輯 URL 動作",
+    "editWebhook": "編輯 Webhook",
+    "addUrlAction": "新增 URL 動作",
+    "addWebhook": "新增 Webhook",
+    "pattern": "URL 模式",
+    "method": "方法",
+    "requestBody": "要求本文",
+    "requestHeaders": "要求標頭",
+    "testButton": "測試",
+    "edited": "URL 動作已編輯！",
+    "title": "URL 動作",
+    "webhooksTitle": "用於警示失敗／解除動作的 Webhook",
+    "noUrlActions": "尚未新增任何 URL 動作",
+    "noWebhooks": "尚未新增任何 Webhook",
+    "deleteConfirm": "確定要刪除 URL 動作：{name} 嗎？",
+    "deleted": "URL 動作：{name} 已刪除！"
+  },
+  "serverMaintenance": {
+    "title": "伺服器維護",
+    "auditLog": "稽核記錄",
+    "auditLogTooltip": "移除代理程式的檢查結果",
+    "pendingActions": "擱置中的動作",
+    "pendingActionsTooltip": "移除已完成的擱置中動作",
+    "alerts": "警示",
+    "alertsTooltip": "移除所有警示",
+    "reloadNats": "重新載入 NATS 設定",
+    "removeOrphanedTasks": "移除孤立的工作",
+    "pruneDb": "清理資料庫資料表"
+  },
+  "schedules": {
+    "added": "排程已成功新增。",
+    "modified": "排程已成功修改。",
+    "deleted": "排程已成功刪除。",
+    "title": "排程",
+    "add": "新增排程",
+    "monthsShort": {
+      "jan": "1 月",
+      "feb": "2 月",
+      "mar": "3 月",
+      "apr": "4 月",
+      "may": "5 月",
+      "jun": "6 月",
+      "jul": "7 月",
+      "aug": "8 月",
+      "sep": "9 月",
+      "oct": "10 月",
+      "nov": "11 月",
+      "dec": "12 月"
+    },
+    "weekdaysShort": {
+      "sun": "週日",
+      "mon": "週一",
+      "tue": "週二",
+      "wed": "週三",
+      "thu": "週四",
+      "fri": "週五",
+      "sat": "週六"
+    },
+    "types": {
+      "daily": "每日",
+      "weekly": "每週",
+      "monthly": "每月"
+    },
+    "columns": {
+      "scheduleType": "排程類型",
+      "runTime": "執行時間",
+      "weekdays": "星期",
+      "months": "月份",
+      "daysOfMonth": "每月日期",
+      "weeksOfMonth": "每月週次"
+    },
+    "everyWeekday": "每個星期",
+    "everyMonth": "每個月",
+    "everyDay": "每一天",
+    "everyWeek": "每週",
+    "lastDayShort": "最後一天",
+    "weekOrdinals": {
+      "first": "第 1 週",
+      "second": "第 2 週",
+      "third": "第 3 週",
+      "fourth": "第 4 週",
+      "last": "最後一週"
+    },
+    "deleteConfirm": "確定要刪除排程：{name} 嗎？",
+    "form": {
+      "editTitle": "編輯排程",
+      "addTitle": "新增排程",
+      "runType": "工作執行類型",
+      "hourMinute": "時：分",
+      "runOnDaysLabel": "執行日期：",
+      "onDays": "依日期",
+      "onWeeks": "依週次",
+      "runOnMonths": "執行月份",
+      "allMonths": "所有月份",
+      "runOnDays": "執行日期",
+      "allDays": "所有日期",
+      "runOnWeeks": "執行週次",
+      "lastDay": "最後一天",
+      "weekdays": {
+        "monday": "星期一",
+        "tuesday": "星期二",
+        "wednesday": "星期三",
+        "thursday": "星期四",
+        "friday": "星期五",
+        "saturday": "星期六",
+        "sunday": "星期日"
+      },
+      "months": {
+        "january": "1 月",
+        "february": "2 月",
+        "march": "3 月",
+        "april": "4 月",
+        "may": "5 月",
+        "june": "6 月",
+        "july": "7 月",
+        "august": "8 月",
+        "september": "9 月",
+        "october": "10 月",
+        "november": "11 月",
+        "december": "12 月"
+      },
+      "weeks": {
+        "first": "第一週",
+        "second": "第二週",
+        "third": "第三週",
+        "fourth": "第四週",
+        "last": "最後一週"
+      }
+    }
+  },
+  "table": {
+    "columnSelect": "選取欄位"
+  }
+}

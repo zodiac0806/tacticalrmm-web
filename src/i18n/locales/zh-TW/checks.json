@@ -1,0 +1,137 @@
+{
+  "types": {
+    "diskspace": "磁碟空間檢查",
+    "ping": "Ping 檢查",
+    "cpuload": "CPU 負載檢查",
+    "memory": "記憶體檢查",
+    "winsvc": "Windows 服務檢查",
+    "script": "指令碼檢查",
+    "eventlog": "事件記錄檔檢查"
+  },
+  "severity": {
+    "info": "資訊",
+    "warning": "警告",
+    "error": "錯誤"
+  },
+  "form": {
+    "required": "*必填",
+    "minThreshold": "最小閾值為 0",
+    "maxThreshold": "最大閾值為 99",
+    "warningThreshold": "警告閾值（%）",
+    "errorThreshold": "錯誤閾值（%）",
+    "failsBeforeAlert": "連續失敗幾次後發出警示",
+    "runInterval": "每隔多久執行此檢查（秒）",
+    "runIntervalHint": "將此值設為 0 以外的數字，會覆寫代理程式上的「執行檢查間隔」設定",
+    "alertSeverity": "警示嚴重性",
+    "descriptiveName": "描述性名稱"
+  },
+  "cpuLoad": {
+    "addTitle": "新增 CPU 檢查",
+    "editTitle": "編輯 CPU 檢查"
+  },
+  "memory": {
+    "addTitle": "新增記憶體檢查",
+    "editTitle": "編輯記憶體檢查"
+  },
+  "diskSpace": {
+    "addTitle": "新增磁碟檢查",
+    "editTitle": "編輯磁碟檢查",
+    "disk": "磁碟",
+    "warningThreshold": "剩餘空間警告閾值（%）",
+    "errorThreshold": "剩餘空間錯誤閾值（%）"
+  },
+  "ping": {
+    "addTitle": "新增 Ping 檢查",
+    "editTitle": "編輯 Ping 檢查",
+    "hostnameOrIp": "主機名稱或 IP"
+  },
+  "eventLog": {
+    "addTitle": "新增事件記錄檔檢查",
+    "editTitle": "編輯事件記錄檔檢查",
+    "logToQuery": "要查詢的事件記錄檔",
+    "failWhen": "失敗條件",
+    "logContains": "記錄檔包含",
+    "logNotContains": "記錄檔不包含",
+    "eventId": "事件 ID（使用 * 比對所有事件 ID）",
+    "invalidEventId": "事件 ID 無效",
+    "eventSource": "事件來源",
+    "messageContains": "訊息包含字串",
+    "searchLastDays": "要搜尋前幾天（輸入 0 搜尋整個記錄檔）",
+    "min0": "最小值 0",
+    "max9999": "最大值 9999",
+    "eventType": "事件類型：",
+    "types": {
+      "info": "資訊",
+      "warning": "警告",
+      "error": "錯誤",
+      "auditSuccess": "稽核成功",
+      "auditFailure": "稽核失敗"
+    },
+    "eventsBeforeAlert": "找到幾個事件後發出警示"
+  },
+  "eventLogOutput": {
+    "noData": "沒有事件記錄",
+    "notRunYet": "檢查尚未執行",
+    "columns": {
+      "source": "來源",
+      "eventId": "事件 ID",
+      "time": "時間",
+      "message": "訊息"
+    }
+  },
+  "winSvc": {
+    "addTitle": "新增服務檢查",
+    "editTitle": "編輯服務檢查",
+    "chooseDefaults": "從預設值選擇",
+    "enterManually": "手動輸入",
+    "service": "服務",
+    "serviceName": "服務名稱",
+    "displayName": "顯示名稱",
+    "passIfStartPending": "服務處於「啟動擱置中」時視為正常",
+    "passIfNotExist": "服務不存在時視為正常",
+    "restartIfStopped": "服務停止時自動重新啟動"
+  },
+  "script": {
+    "addTitle": "新增指令碼檢查",
+    "editTitle": "編輯指令碼檢查",
+    "uploadFirst": "您需要先上傳指令碼",
+    "scriptManagerPath": "設定 -> 指令碼管理員",
+    "selectScript": "選取指令碼",
+    "scriptArgs": "指令碼引數（輸入每個引數後按 Enter）",
+    "infoReturnCodes": "資訊傳回碼（輸入每個代碼後按 Enter）",
+    "warningReturnCodes": "警告傳回碼（輸入每個代碼後按 Enter）",
+    "successReturnCodes": "成功傳回碼（輸入每個代碼後按 Enter）",
+    "timeout": "指令碼逾時（秒）"
+  },
+  "scriptOutput": {
+    "title": "指令碼輸出",
+    "lastRun": "上次執行：",
+    "runTime": "執行時間：",
+    "seconds": "{seconds} 秒",
+    "returnCode": "傳回碼：",
+    "stdout": "標準輸出",
+    "stderr": "標準錯誤"
+  },
+  "graph": {
+    "title": "{name} 歷程記錄",
+    "noData": "沒有資料",
+    "last24Hours": "過去 24 小時",
+    "last7Days": "過去 7 天",
+    "last30Days": "過去 30 天",
+    "everything": "全部",
+    "series": {
+      "cpuLoad": "CPU 負載",
+      "memory": "記憶體使用量",
+      "diskSpace": "剩餘磁碟空間",
+      "script": "指令碼結果"
+    },
+    "errorThreshold": "錯誤閾值",
+    "warningThreshold": "警告閾值",
+    "tooltip": {
+      "returnCode": "傳回碼：{value}",
+      "stdout": "標準輸出：{value}",
+      "stderr": "標準錯誤：{value}",
+      "executionTime": "執行時間：{value}"
+    }
+  }
+}

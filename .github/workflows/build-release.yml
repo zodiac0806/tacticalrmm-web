@@ -1,9 +1,15 @@
-name: Build web
+name: Build web (zh-TW fork)
 
+# Release tags look like v0.101.65-zhtw.1: <upstream web version>-zhtw.<n>.
+# The deploy script (endpoint-mgmt zhtw-site.sh) downloads the tarball and
+# verifies it against the .sha256 file published next to it.
 on:
   push:
     tags:
-      - "v*.*.*"
+      - "v*.*.*-zhtw.*"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -17,18 +23,33 @@ jobs:
         with:
           node-version: "24.22.2"
 
+      - name: Check tag format
+        run: echo "${{ github.ref_name }}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+-zhtw\.[0-9]+$'
+
       - run: touch env-config.js
 
       - name: Install
-        run: npm install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint -- --max-warnings=0
+
+      - name: Check translations
+        run: npm run check:i18n
 
       - name: Build
         run: npm run build
 
-      - name: Create tarball
-        run: tar -czvf trmm-web-${{github.ref_name}}.tar.gz dist/
+      - name: Create tarball and checksum
+        run: |
+          name="trmm-web-${{ github.ref_name }}.tar.gz"
+          tar -czf "$name" dist/
+          sha256sum "$name" > "$name.sha256"
+          cat "$name.sha256"
 
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          files: trmm-web-${{github.ref_name}}.tar.gz
+          files: |
+            trmm-web-${{ github.ref_name }}.tar.gz
+            trmm-web-${{ github.ref_name }}.tar.gz.sha256

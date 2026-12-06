@@ -1,0 +1,33 @@
+{
+  "title": "偏好設定",
+  "userInterface": "使用者介面",
+  "agentDblClick": "按兩下代理程式的動作：",
+  "urlAction": "URL 動作：",
+  "agentTableTab": "代理程式表格預設索引標籤：",
+  "loadingBarColor": "載入列色彩：",
+  "infoColor": "儀表板資訊色彩：",
+  "positiveColor": "儀表板正面色彩：",
+  "negativeColor": "儀表板負面色彩：",
+  "warningColor": "儀表板警告色彩：",
+  "colorHelp": "按一下以查看色彩選項",
+  "clientSort": "用戶端排序：",
+  "dateFormat": "日期格式：",
+  "dateFormatHelp": "按一下以查看格式選項",
+  "clearSearch": "切換用戶端／站點時清除搜尋欄位",
+  "sortAlphaFail": "依字母順序排序，並將失敗的用戶端移到最上方",
+  "sortAlpha": "僅依字母順序排序",
+  "dblClick": {
+    "editAgent": "編輯代理程式",
+    "takeControl": "遠端控制",
+    "remoteBg": "遠端背景作業",
+    "urlAction": "執行 URL 動作"
+  },
+  "tabs": {
+    "servers": "伺服器",
+    "workstations": "工作站",
+    "mixed": "混合"
+  },
+  "noUrlActions": "尚未設定 URL 動作。請前往「設定」>「全域設定」>「URL 動作」",
+  "selectUrlAction": "選取 URL 動作",
+  "saved": "偏好設定已儲存！"
+}
