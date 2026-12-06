@@ -30,7 +30,6 @@ const STORAGE_KEY = "trmm_locale";
 
 export const SUPPORTED_LOCALES: LocaleOption[] = [
   { value: "en-US", label: "English", quasarLang: "en-US" },
-  { value: "pt-BR", label: "Português (Brasil)", quasarLang: "pt-BR" },
   { value: "zh-TW", label: "繁體中文", quasarLang: "zh-TW" },
 ];
 
@@ -39,10 +38,10 @@ type Messages = Record<string, Record<string, any>>;
 
 function loadMessages(): Messages {
   // vite 2: globEager (vite 3+ would be import.meta.glob(..., { eager: true }))
-  const modules = import.meta.globEager("./locales/*/*.json") as Record<
-    string,
-    { default: Record<string, unknown> }
-  >;
+  // 只載入有提供的語系（pt-BR 檔案保留在 repo 以利 rebase 上游，但不載入）
+  const modules = import.meta.globEager(
+    "./locales/{en-US,zh-TW}/*.json",
+  ) as Record<string, { default: Record<string, unknown> }>;
 
   const messages: Messages = {};
   for (const path in modules) {
@@ -59,7 +58,7 @@ function isSupported(locale: string | null | undefined): boolean {
   return !!locale && SUPPORTED_LOCALES.some((l) => l.value === locale);
 }
 
-// best match for a browser locale like "pt", "pt-BR" or "pt-PT"
+// best match for a browser locale like "zh", "zh-TW" or "en-GB"
 function matchLocale(locale: string | null | undefined): string | null {
   if (!locale) return null;
   if (isSupported(locale)) return locale;
@@ -107,7 +106,6 @@ export const t: TranslateFn = (key, ...args) =>
 const quasarLangs: Record<string, () => Promise<{ default: QuasarLanguage }>> =
   {
     "en-US": () => import("quasar/lang/en-US"),
-    "pt-BR": () => import("quasar/lang/pt-BR"),
     "zh-TW": () => import("quasar/lang/zh-TW"),
   };
 
