@@ -1,0 +1,95 @@
+{
+  "shared": {
+    "time": "時間",
+    "message": "訊息"
+  },
+  "auditDetail": {
+    "before": "變更前",
+    "after": "變更後"
+  },
+  "auditManager": {
+    "title": "稽核管理員",
+    "tableTitle": "稽核記錄",
+    "action": "動作",
+    "object": "物件",
+    "noDataFound": "找不到資料。請調整搜尋條件後再試",
+    "clickSearch": "按一下搜尋以尋找稽核記錄",
+    "columns": {
+      "clientIp": "用戶端 IP"
+    },
+    "actions": {
+      "addObject": "新增物件",
+      "modifyObject": "修改物件",
+      "executeCommand": "執行命令",
+      "executeScript": "執行指令碼",
+      "remoteSession": "遠端工作階段",
+      "urlAction": "URL 動作",
+      "agentInstalls": "代理程式安裝",
+      "bulkActions": "批次動作",
+      "deleteObject": "刪除物件",
+      "failedLogin": "使用者登入失敗",
+      "userLogin": "使用者登入",
+      "taskRunResults": "工作執行結果",
+      "fileTransfer": "檔案傳輸"
+    },
+    "objects": {
+      "automatedTask": "自動化工作",
+      "bulkActions": "批次動作",
+      "coreSettings": "核心設定",
+      "check": "檢查",
+      "policy": "原則",
+      "script": "指令碼",
+      "patchPolicy": "修補程式原則",
+      "alertTemplate": "警示範本",
+      "role": "角色",
+      "urlAction": "URL 動作",
+      "globalKeyStore": "全域金鑰儲存區",
+      "customField": "自訂欄位",
+      "schedule": "排程",
+      "reportSchedule": "報表排程"
+    },
+    "times": {
+      "oneDay": "1 天前",
+      "oneWeek": "1 週前",
+      "thirtyDays": "30 天前",
+      "threeMonths": "3 個月前",
+      "sixMonths": "6 個月前",
+      "oneYear": "1 年前",
+      "everything": "全部"
+    }
+  },
+  "debugLog": {
+    "title": "偵錯記錄",
+    "tableTitle": "偵錯記錄",
+    "agentsFilter": "代理程式篩選",
+    "logTypeFilter": "記錄類型篩選",
+    "info": "資訊",
+    "critical": "嚴重",
+    "warning": "警告",
+    "resultsLimited": "結果上限為 1000 列。",
+    "logTypes": {
+      "agentUpdate": "代理程式更新",
+      "agentIssues": "代理程式問題",
+      "windowsUpdates": "Windows Update",
+      "systemIssues": "系統問題",
+      "scripting": "指令碼"
+    },
+    "columns": {
+      "logLevel": "記錄等級",
+      "logType": "記錄類型"
+    }
+  },
+  "pendingActions": {
+    "titleAgent": "{hostname} 的擱置中動作",
+    "titleAll": "所有擱置中的動作",
+    "noPendingActions": "沒有擱置中的動作",
+    "hideCompleted": "隱藏 {count} 個已完成",
+    "showCompleted": "顯示 {count} 個已完成",
+    "cancelAction": "取消動作",
+    "completed": "已完成",
+    "viewOutput": "檢視輸出",
+    "due": "到期",
+    "outputDetails": "擱置中動作的輸出詳細資料",
+    "deleteConfirm": "確定要刪除此擱置中的動作嗎？"
+  }
+}

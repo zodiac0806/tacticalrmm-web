@@ -1,0 +1,16 @@
+{
+  "customField": {
+    "defaultValue": "預設值：{value}",
+    "required": "{name} 為必填"
+  },
+  "exportTableBtn": {
+    "tooltip": "將表格匯出為 CSV"
+  },
+  "preDialog": {
+    "copyToClipboard": "複製到剪貼簿"
+  },
+  "winUpdateDialog": {
+    "categories": "類別：",
+    "supportUrls": "支援 URL"
+  }
+}

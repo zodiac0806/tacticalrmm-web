@@ -1,0 +1,261 @@
+{
+  "actions": {
+    "downloadHtmlReport": "下載 HTML 報表",
+    "downloadPdfReport": "下載 PDF 報表",
+    "downloadTextReport": "下載文字報表",
+    "openHtmlReport": "開啟 HTML 報表",
+    "openPdfReport": "開啟 PDF 報表",
+    "openTextReport": "開啟文字報表"
+  },
+  "assetFileUpload": {
+    "selectFiles": "選取檔案",
+    "title": "檔案上傳",
+    "upload": "上傳",
+    "uploaded": "檔案已成功上傳"
+  },
+  "cannotBeUndone": "此動作無法復原。",
+  "clone": "複製",
+  "confirmFileName": "確認檔案名稱",
+  "copyOf": "{name} 的複本",
+  "dataQuerySelect": {
+    "dataQueries": "資料查詢",
+    "selectQuery": "從下拉式選單中選取查詢",
+    "title": "選取資料查詢"
+  },
+  "editorToolbar": {
+    "addDataQuery": "新增資料查詢",
+    "article": "文章",
+    "blockQuote": "引用區塊",
+    "bold": "粗體",
+    "bulletList": "項目符號清單",
+    "chapter": "章節",
+    "codeBlock": "程式碼區塊",
+    "createLink": "建立連結",
+    "dataQuerySaved": "{name} 已成功儲存於範本中",
+    "editDataQuery": "編輯資料查詢",
+    "footer": "頁尾",
+    "formatting": "格式設定",
+    "header": "頁首",
+    "heading": "標題 {level}",
+    "horizontalRule": "水平線",
+    "image": "圖片",
+    "insertLink": "插入連結",
+    "insertSavedDataQuery": "插入已儲存的資料查詢",
+    "italic": "斜體",
+    "jinjaBlock": "Jinja {'{% %}'} 區塊",
+    "jinjaData": "Jinja 範本資料",
+    "jinjaFor": "Jinja for 迴圈",
+    "jinjaIf": "Jinja if 條件",
+    "link": "連結",
+    "noDataSources": "範本變數中沒有資料來源",
+    "numberedList": "編號清單",
+    "redo": "重做",
+    "section": "區段",
+    "table": "表格",
+    "text": "文字",
+    "undo": "復原",
+    "url": "URL"
+  },
+  "helpMenu": {
+    "autocomplete": "在查詢編輯器中按 Ctrl+Space 可自動完成值",
+    "baseTemplate": "基底範本",
+    "dataQuery": "資料查詢",
+    "dataQueryDescription": "資料查詢用於儲存常用的資料庫查詢，以便在範本中使用。其底層只是建立 Django queryset，差別在於這些 queryset 僅限於擷取資料，不能修改資料。",
+    "modelDescription": "這是唯一的必填欄位，用於指定要查詢的資料表。",
+    "reportTemplate": "報表範本",
+    "reportTemplates": "報表範本",
+    "structure": "結構",
+    "syntax": "語法",
+    "syntaxDescription": "在資料查詢編輯器中建立資料查詢時使用 JSON。您也可以直接在範本變數中建立資料查詢，此時使用 yaml 語法。"
+  },
+  "new": "新增",
+  "notify": {
+    "dataQueryAdded": "資料查詢已成功新增",
+    "dataQueryEdited": "資料查詢已成功編輯",
+    "dataQueryRemoved": "資料查詢已成功移除",
+    "emailQueued": "報表已產生，電子郵件已排入傳送佇列",
+    "historyDeleted": "報表歷程記錄項目已成功刪除",
+    "htmlTemplateAdded": "HTML 範本已成功新增",
+    "htmlTemplateEdited": "HTML 範本已成功編輯",
+    "htmlTemplateRemoved": "HTML 範本已成功移除",
+    "scheduleAdded": "報表排程已成功新增",
+    "scheduleDeleted": "報表排程已成功刪除",
+    "scheduleRun": "報表排程已執行。請至報表歷程記錄查看狀態。",
+    "scheduleUpdated": "報表排程已成功更新",
+    "sharedTemplatesImported": "共用範本已成功匯入",
+    "templateAdded": "報表範本已成功新增",
+    "templateEdited": "報表範本已成功編輯",
+    "templateImported": "報表範本已成功匯入。",
+    "templateRemoved": "報表範本已成功移除"
+  },
+  "pleaseWait": "請稍候…",
+  "reportAssetSelect": {
+    "noAssets": "找不到報表資產。請前往報表管理員，使用「報表資產」按鈕上傳",
+    "output": "輸出",
+    "reportAsset": "報表資產",
+    "selected": "已選取",
+    "title": "選取報表資產"
+  },
+  "reportAssets": {
+    "bulkActions": "批次動作",
+    "deleteConfirm": "您即將刪除一個資產。此動作無法復原 | 您即將刪除一個資產。此動作無法復原 | 您即將刪除 {count} 個資產。此動作無法復原",
+    "enterFolderName": "輸入資料夾名稱",
+    "enterNewFileName": "輸入新檔案名稱",
+    "enterNewFolderName": "輸入新資料夾名稱",
+    "newFolder": "新增資料夾",
+    "rename": "重新命名",
+    "rootFolder": "資產",
+    "title": "報表資產"
+  },
+  "reportChartSelect": {
+    "bar": "長條圖",
+    "chartName": "圖表名稱",
+    "chartType": "圖表類型",
+    "line": "折線圖",
+    "pie": "圓餅圖",
+    "title": "新增圖表"
+  },
+  "reportDataQueryForm": {
+    "name": "資料查詢名稱",
+    "newDataQuery": "新增資料查詢",
+    "parseError": "解析 JSON 時發生錯誤：{error}"
+  },
+  "reportDataQueryTable": {
+    "deleteMessage": "若此查詢正在使用中，您必須在每個報表範本中更換",
+    "deleteTitle": "確定要刪除資料查詢：{name} 嗎？"
+  },
+  "reportDependencyPrompt": {
+    "allFieldsRequired": "所有欄位都必須有值",
+    "title": "選取報表相依項目"
+  },
+  "reportEmailSettingsForm": {
+    "attachmentExtension": "附件副檔名",
+    "attachmentExtensionHint": "輸入所需的副檔名，不含句點（例如 csv、json、txt）。留空則預設為 'txt'。",
+    "attachmentName": "附件名稱",
+    "attachmentNameHint": "請勿包含副檔名。",
+    "body": "本文",
+    "bodyHint": "留空時的預設值：'Your report is attached.'",
+    "includeReportLink": "包含可線上檢視報表的直接連結（需要 TRMM 帳號驗證）。",
+    "includeReportLinkTooltip": "連結會自動加在電子郵件本文的結尾。",
+    "subject": "主旨",
+    "subjectHint": "留空時的預設值：'Scheduled Report: <報表名稱>'",
+    "title": "自訂電子郵件選項"
+  },
+  "reportHistoryTable": {
+    "dateCreated": "建立日期",
+    "deleteMessage": "這會永久移除此歷程記錄項目。",
+    "deleteTitle": "確定要刪除 {name} 的歷程記錄嗎？",
+    "template": "範本",
+    "templateType": "範本類型",
+    "title": "報表歷程記錄"
+  },
+  "reportHtmlTemplateForm": {
+    "name": "HTML 範本名稱",
+    "title": "新增基底範本"
+  },
+  "reportHtmlTemplateTable": {
+    "deleteMessage": "若此範本正在使用中，您必須在每個報表範本中更換",
+    "deleteTitle": "確定要刪除 HTML 範本：{name} 嗎？",
+    "title": "基底範本"
+  },
+  "reportScheduleForm": {
+    "addEmail": "新增電子郵件",
+    "addTitle": "新增報表排程",
+    "createNewSchedule": "建立新排程",
+    "customizeEmail": "自訂電子郵件內容",
+    "defaultRecipients": "預設電子郵件收件者：{recipients}",
+    "dependencies": "相依項目",
+    "dependenciesRequiredSave": "儲存前必須設定所有必要的相依項目。",
+    "dependenciesRequiredSend": "傳送前必須設定所有必要的相依項目。",
+    "editTitle": "編輯報表排程",
+    "emailRecipients": "電子郵件收件者",
+    "emailReport": "以電子郵件傳送報表",
+    "format": "格式",
+    "noRecipientsAdded": "尚未新增收件者。電子郵件將傳送給全域設定中的預設收件者。在此新增收件者會覆寫預設值。",
+    "noRecipientsConfigured": "未設定電子郵件收件者",
+    "plainText": "純文字（或 CSV）",
+    "reportTemplate": "報表範本",
+    "schedule": "排程",
+    "send": "傳送",
+    "sendReportEmail": "透過電子郵件傳送報表",
+    "timezone": "時區",
+    "timezoneHint": "留空時將使用預設時區 {timezone}"
+  },
+  "reportScheduleTable": {
+    "copyName": "{name} 複本",
+    "deleteTitle": "確定要刪除排程 {name} 嗎？",
+    "lastRun": "上次執行",
+    "never": "從未",
+    "recipients": "收件者",
+    "runScheduledReport": "執行已排程的報表",
+    "sendEmail": "傳送電子郵件",
+    "title": "報表排程"
+  },
+  "reportTableMaker": {
+    "blank": "空白",
+    "dataSource": "資料來源",
+    "fromVariables": "來自變數",
+    "insert": "插入",
+    "title": "插入表格"
+  },
+  "reportTemplateForm": {
+    "addBaseTemplate": "新增基底範本",
+    "autoSave": "自動儲存",
+    "closeConfirm": "要關閉嗎？",
+    "debug": "偵錯",
+    "generatingReport": "正在產生報表…",
+    "hideVariables": "隱藏變數",
+    "plainText": "純文字",
+    "preview": "預覽",
+    "reportName": "報表名稱",
+    "selectedCount": "已選取 {count} 個",
+    "showVariables": "顯示變數",
+    "templateNameRequired": "必須填寫範本名稱",
+    "templateSaved": "範本已儲存！",
+    "templateTextRequired": "必須填寫範本文字",
+    "textFormat": "文字",
+    "title": "新增報表範本",
+    "unsavedChanges": "您有尚未儲存的變更",
+    "variables": "變數",
+    "variablesError": "變數中有錯誤：{error}"
+  },
+  "reportTemplateImport": {
+    "fileRequired": "必須選取檔案",
+    "importFile": "匯入檔案",
+    "importFileHint": "僅接受已匯出的報表範本 JSON 檔案",
+    "overwrite": "名稱已存在時覆寫"
+  },
+  "reportsManager": {
+    "deleteTitle": "確定要刪除範本：{name} 嗎？",
+    "htmlTemplate": "HTML 範本",
+    "importReportTemplate": "匯入報表範本",
+    "markdownTemplate": "Markdown 範本",
+    "plainTextTemplate": "純文字範本",
+    "reportRunHistory": "報表執行歷程記錄",
+    "scheduleReport": "排程報表",
+    "sharedTemplates": "共用範本",
+    "templateDependencies": "範本相依項目",
+    "title": "報表管理員"
+  },
+  "required": "*必填",
+  "runReportDialog": {
+    "downloadTitle": "下載 {type} 報表",
+    "noTemplates": "沒有任何報表範本相依於 {type}。您必須使用相依項目下拉式選單，在類型為 {dependency} 的報表範本中選取相依項目。",
+    "runReport": "執行報表",
+    "runTitle": "執行 {type} 報表",
+    "templateRequired": "必須選取報表範本。"
+  },
+  "select": "選取",
+  "sharedTemplatesImport": {
+    "downloadUrl": "下載 URL",
+    "overwrite": "名稱衝突時覆寫"
+  },
+  "variablesSelector": {
+    "baseTemplateBlocks": "基底範本區塊",
+    "blockNotFound": "在範本中找不到區塊。按一下區塊即可複製，再貼到範本中",
+    "copied": "已複製！",
+    "forLoop": "for 迴圈",
+    "missingDependency": "相依項目缺少值：{dep}。請開啟預覽以設定值",
+    "noResults": "資料查詢：{key} 沒有傳回結果"
+  }
+}

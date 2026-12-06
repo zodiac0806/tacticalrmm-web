@@ -1,0 +1,48 @@
+{
+  "noAgents": "沒有代理程式",
+  "headers": {
+    "checksStatus": "檢查狀態",
+    "patchesPending": "擱置中的修補程式",
+    "pendingActions": "擱置中的動作",
+    "agentStatus": "代理程式狀態",
+    "reboot": "重新開機"
+  },
+  "overriddenByTemplate": "此設定已被警示範本覆寫：{name}",
+  "monType": {
+    "server": "伺服器",
+    "workstation": "工作站"
+  },
+  "checks": {
+    "maintenance": "已啟用維護模式",
+    "failing": "檢查失敗",
+    "warning": "檢查警告",
+    "info": "檢查資訊",
+    "passing": "檢查正常"
+  },
+  "pendingActionCount": "擱置中的動作數：{count}",
+  "rebootRequired": "需要重新開機",
+  "status": {
+    "overdue": "代理程式逾時",
+    "offline": "代理程式離線",
+    "online": "代理程式線上"
+  },
+  "overdueTooltip": {
+    "dashboard": "代理程式逾時時顯示儀表板警示",
+    "email": "代理程式逾時時傳送電子郵件警示",
+    "sms": "代理程式逾時時傳送 SMS 警示"
+  },
+  "overdueNotify": {
+    "email": {
+      "enabled": "{hostname} 逾時時，現在會啟用電子郵件警示。",
+      "disabled": "{hostname} 逾時時，現在會停用電子郵件警示。"
+    },
+    "text": {
+      "enabled": "{hostname} 逾時時，現在會啟用簡訊警示。",
+      "disabled": "{hostname} 逾時時，現在會停用簡訊警示。"
+    },
+    "dashboard": {
+      "enabled": "{hostname} 逾時時，現在會啟用儀表板警示。",
+      "disabled": "{hostname} 逾時時，現在會停用儀表板警示。"
+    }
+  }
+}

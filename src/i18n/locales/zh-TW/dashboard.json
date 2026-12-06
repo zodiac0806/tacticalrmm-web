@@ -1,0 +1,71 @@
+{
+  "allClients": "所有用戶端",
+  "noClients": "沒有用戶端",
+  "tree": {
+    "id": "ID：{id}",
+    "agentCount": "代理程式數量：{count}",
+    "addSite": "新增站點",
+    "enableMaintenance": "啟用維護模式",
+    "disableMaintenance": "停用維護模式",
+    "installAgent": "安裝代理程式",
+    "assignPolicy": "指派自動化原則",
+    "assignAlertTemplate": "指派警示範本",
+    "runUrlAction": "執行 URL 動作",
+    "runChecks": "執行檢查",
+    "reporting": "報表"
+  },
+  "tabs": {
+    "servers": "伺服器",
+    "workstations": "工作站",
+    "mixed": "混合"
+  },
+  "filter": {
+    "title": "篩選代理程式表格",
+    "checksFailing": "檢查失敗",
+    "patchesPending": "修補程式擱置中",
+    "actionsPending": "動作擱置中",
+    "rebootNeeded": "需要重新開機",
+    "availability": "可用性",
+    "showAll": "顯示所有代理程式",
+    "showOnline": "僅顯示線上",
+    "showOffline": "僅顯示離線",
+    "showOverdue": "僅顯示逾時",
+    "showOffline30Days": "顯示離線超過 30 天",
+    "clear": "清除"
+  },
+  "columns": {
+    "lastResponse": "最後回應",
+    "bootTime": "開機時間點"
+  },
+  "notify": {
+    "deleteClient": "刪除用戶端：{name}。",
+    "deleteSite": "刪除站點：{name}。",
+    "noUrlActions": "尚未設定 URL 動作。請前往 設定 > 全域設定 > URL 動作"
+  },
+  "initialSetup": {
+    "gettingStarted": "開始使用",
+    "title": "初始設定",
+    "addClient": "新增用戶端：",
+    "addSite": "新增站點：",
+    "required": "*必填",
+    "defaultTimezone": "代理程式預設時區：",
+    "companyName": "公司名稱：",
+    "companyNameHelp": "在此填入公司名稱，遠端控制工作階段中顯示的使用者全名後面會附加該名稱，例如：'John Doe - Amidaware Inc.'",
+    "finish": "完成"
+  },
+  "sessionExpired": {
+    "message": "您的工作階段已過期",
+    "login": "登入"
+  },
+  "totpSetup": {
+    "title": "設定雙重驗證",
+    "scanInstructions": "請使用驗證器應用程式掃描 QR Code，然後按一下「完成」，即會返回登入頁面。若離開此頁面，您的 2FA 登入需要重設！",
+    "qrCodeAlt": "QR Code",
+    "manualCode": "您也可以使用下方的代碼，手動設定驗證器。",
+    "finish": "完成"
+  },
+  "notFound": {
+    "message": "抱歉，這裡沒有任何內容…",
+    "goBack": "返回"
+  }
+}

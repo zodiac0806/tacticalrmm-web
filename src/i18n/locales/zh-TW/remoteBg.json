@@ -1,0 +1,144 @@
+{
+  "pageTitle": "遠端背景作業",
+  "windowsOnly": "目前僅支援 Windows 代理程式",
+  "tabs": {
+    "terminal": "終端機",
+    "fileBrowser": "檔案瀏覽器",
+    "services": "服務",
+    "processes": "處理程序",
+    "eventLog": "事件記錄檔",
+    "registry": "登錄"
+  },
+  "eventLog": {
+    "totalRecords": "{logType} 記錄檔總筆數：{count}",
+    "application": "應用程式",
+    "system": "系統",
+    "security": "安全性",
+    "showLastDays": "顯示最近 {days} 天",
+    "columns": {
+      "source": "來源",
+      "eventId": "事件 ID",
+      "time": "時間",
+      "message": "訊息（按一下檢視完整內容）"
+    }
+  },
+  "processes": {
+    "stopLiveRefresh": "停止即時重新整理",
+    "resumeLiveRefresh": "繼續即時重新整理",
+    "cpuUsage": "CPU 使用率：",
+    "ramUsage": "RAM 使用率：",
+    "refreshInterval": "重新整理間隔（秒）",
+    "endProcess": "結束處理程序",
+    "columns": {
+      "memory": "記憶體"
+    }
+  },
+  "services": {
+    "detailsTitle": "服務詳細資料 - {name}",
+    "serviceName": "服務名稱：",
+    "displayName": "顯示名稱：",
+    "descriptionLabel": "說明：",
+    "path": "路徑：",
+    "startupType": "啟動類型：",
+    "serviceStatus": "服務狀態：",
+    "start": "啟動",
+    "stop": "停止",
+    "restart": "重新啟動",
+    "serviceDetails": "服務詳細資料",
+    "delayed": "{startType}（延遲）",
+    "startup": {
+      "autodelay": "自動（延遲啟動）",
+      "automatic": "自動",
+      "manual": "手動"
+    },
+    "columns": {
+      "displayName": "顯示名稱",
+      "startup": "啟動",
+      "logOnAs": "登入身分"
+    }
+  },
+  "registry": {
+    "loadMore": "載入更多",
+    "new": "新增",
+    "rename": "重新命名",
+    "modify": "修改",
+    "noValues": "找不到任何值",
+    "confirmKeyDeleteTitle": "確認刪除機碼",
+    "confirmKeyDeleteMessage": "確定要永久刪除此機碼及其所有子機碼嗎？",
+    "confirmValueDeleteTitle": "確認刪除值",
+    "confirmValueDeleteMessage": "刪除某些登錄值可能導致系統不穩定。確定要永久刪除此值嗎？",
+    "selectionRequiredTitle": "需要選取項目",
+    "selectionRequiredMessage": "建立新機碼前，請先選取登錄區或機碼。",
+    "binaryDenied": "拒絕修改 REG_BINARY 值。",
+    "columns": {
+      "name": "名稱",
+      "type": "類型",
+      "data": "資料"
+    },
+    "newTypes": {
+      "KEY": "機碼",
+      "REG_SZ": "字串值",
+      "REG_DWORD": "DWORD（32 位元）值",
+      "REG_QWORD": "QWORD（64 位元）值",
+      "REG_MULTI_SZ": "多字串值",
+      "REG_EXPAND_SZ": "可擴充字串值"
+    },
+    "valueModal": {
+      "editTitle": "編輯{type}",
+      "createTitle": "建立{type}",
+      "types": {
+        "dword": "DWORD（32 位元）值",
+        "qword": "QWORD（64 位元）值",
+        "multiString": "多字串",
+        "string": "字串"
+      },
+      "valueName": "值名稱：",
+      "nameRequired": "名稱為必填",
+      "valueData": "值資料：",
+      "base": "基底",
+      "hexadecimal": "十六進位",
+      "decimal": "十進位",
+      "negative": "值不可為負數。",
+      "dwordMax": "DWORD（32 位元）值不可超過 4,294,967,295。",
+      "qwordMax": "QWORD（64 位元）值不可超過 9,007,199,254,740,991。"
+    }
+  },
+  "terminal": {
+    "newModeUnsupported": "新版終端機模式需要代理程式版本 2.11.0 或更新版本。已還原為舊版終端機模式。請更新代理程式以使用新版終端機。",
+    "loadSettingsFailed": "載入終端機設定失敗",
+    "shell": "Shell：",
+    "editPath": "編輯路徑",
+    "copyOutput": "複製終端機輸出",
+    "runAs": "執行身分：",
+    "runAsSystem": "系統",
+    "shortcuts": {
+      "title": "終端機快速鍵",
+      "copySelected": "複製選取的文字",
+      "paste": "貼上",
+      "interrupt": "中斷命令",
+      "previousCommand": "上一個命令",
+      "nextCommand": "下一個命令",
+      "moveByWord": "依單字移動"
+    },
+    "customShellTitle": "輸入自訂Shell路徑",
+    "shellPath": "Shell路徑",
+    "start": "啟動",
+    "customShell": "自訂Shell",
+    "customLoading": "自訂（Shell載入中…）",
+    "customInvalid": "自訂（Shell路徑不存在）",
+    "customPath": "自訂（{path}）",
+    "startFailed": "啟動終端機失敗",
+    "runAsUnavailable": "無法使用「執行身分」功能。",
+    "sessionEnded": "工作階段已結束",
+    "outputCopied": "終端機輸出已複製到剪貼簿。",
+    "copyFailed": "複製終端機輸出失敗。"
+  },
+  "fileBrowser": {
+    "folderEmpty": "資料夾是空的",
+    "size": "大小",
+    "retry": "重試",
+    "newModeUnsupported": "新版檔案瀏覽器模式需要代理程式版本 2.12.0 或更新版本。已還原為舊版檔案瀏覽器模式。請更新代理程式以使用新版檔案瀏覽器。",
+    "noPermission": "您沒有使用檔案瀏覽器的權限。",
+    "loadSettingsFailed": "載入檔案瀏覽器設定失敗"
+  }
+}

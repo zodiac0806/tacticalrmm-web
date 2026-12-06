@@ -1,0 +1,54 @@
+{
+  "menu": {
+    "file": "檔案",
+    "view": "檢視",
+    "agents": "代理程式",
+    "settings": "設定",
+    "tools": "工具",
+    "reporting": "報表",
+    "help": "說明"
+  },
+  "file": {
+    "auditLog": "稽核記錄",
+    "debugLog": "偵錯記錄"
+  },
+  "view": {
+    "pendingActions": "擱置中的動作"
+  },
+  "agents": {
+    "installAgent": "安裝代理程式",
+    "manageDeployments": "管理部署",
+    "updateAgents": "更新代理程式"
+  },
+  "settings": {
+    "clientsManager": "用戶端管理員",
+    "scriptManager": "指令碼管理員",
+    "automationManager": "自動化管理員",
+    "alertsManager": "警示管理員",
+    "permissionsManager": "權限管理員",
+    "userAdministration": "使用者管理",
+    "globalSettings": "全域設定",
+    "codeSigning": "程式碼簽章"
+  },
+  "tools": {
+    "bulkCommand": "批次命令",
+    "bulkScript": "批次指令碼",
+    "bulkPatchManagement": "批次修補程式管理",
+    "serverMaintenance": "伺服器維護",
+    "clearCache": "清除快取",
+    "recoverAllAgents": "復原所有代理程式",
+    "bulkRecoverTitle": "要批次復原所有代理程式嗎？",
+    "bulkRecoverMessage": "這會嘗試在所有端點上重新安裝／修復 Tactical 與 Mesh 代理程式。"
+  },
+  "reporting": {
+    "reportingManager": "報表管理員",
+    "sponsorshipRequired": "報表功能需要第 2 級（含）以上的贊助。詳情請參閱文件。"
+  },
+  "help": {
+    "documentation": "文件",
+    "githubRepo": "GitHub 儲存庫",
+    "bugReport": "錯誤回報",
+    "featureRequest": "功能需求",
+    "joinDiscord": "加入 Discord"
+  }
+}

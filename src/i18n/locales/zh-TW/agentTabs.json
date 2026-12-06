@@ -1,0 +1,167 @@
+{
+  "noAgentSelected": "未選取代理程式",
+  "windowsOnly": "目前僅支援 Windows 代理程式",
+  "copyToClipboard": "複製到剪貼簿",
+  "assets": {
+    "tabs": {
+      "os": "作業系統",
+      "memory": "記憶體",
+      "disks": "磁碟",
+      "computerSystem": "電腦系統",
+      "motherboard": "主機板",
+      "computerSystemProduct": "電腦系統產品",
+      "networkConfig": "網路設定",
+      "graphics": "圖形",
+      "monitors": "顯示器",
+      "networkAdapters": "網路介面卡"
+    }
+  },
+  "commandStream": {
+    "liveOutput": "即時輸出"
+  },
+  "shared": {
+    "overriddenByTemplate": "此設定已被警示範本覆寫：{name}",
+    "smsAlert": "SMS 警示",
+    "emailAlert": "電子郵件警示",
+    "dashboardAlert": "儀表板警示",
+    "informational": "資訊",
+    "warning": "警告",
+    "moreInfo": "更多資訊"
+  },
+  "tasks": {
+    "noTasks": "沒有工作",
+    "addTask": "新增工作",
+    "collectorTask": "收集器工作",
+    "runNow": "立即執行工作",
+    "managedByPolicy": "此工作由原則管理",
+    "updatesCustomField": "此工作會更新代理程式上的自訂欄位",
+    "sync": {
+      "notSynced": "將在代理程式下次報到時同步",
+      "synced": "已與代理程式同步",
+      "pendingDeletion": "等待在代理程式上刪除",
+      "waiting": "等待在代理程式上建立工作"
+    },
+    "output": "輸出",
+    "awaitingOutput": "等待輸出",
+    "notRunYet": "尚未執行",
+    "columns": {
+      "collector": "收集器",
+      "syncStatus": "同步狀態",
+      "lastRunTime": "上次執行時間",
+      "schedule": "排程",
+      "assignedCheck": "已指派的檢查"
+    },
+    "deleteConfirm": "刪除 {name} 工作",
+    "runConfirm": "執行 {name} 工作",
+    "cannotRunDisabled": "工作已停用，無法執行。請先啟用。"
+  },
+  "checks": {
+    "noChecks": "沒有檢查",
+    "new": "新增",
+    "types": {
+      "diskspace": "磁碟空間檢查",
+      "ping": "Ping 檢查",
+      "cpuload": "CPU 負載檢查",
+      "memory": "記憶體檢查",
+      "winsvc": "Windows 服務檢查",
+      "script": "指令碼檢查",
+      "eventlog": "事件記錄檔檢查"
+    },
+    "runNow": "立即執行檢查",
+    "resetAll": "重設所有檢查狀態",
+    "resetStatus": "重設檢查狀態",
+    "managedByPolicy": "此檢查由原則管理",
+    "overriddenByPolicy": "此檢查已被原則覆寫",
+    "showRunHistory": "顯示執行歷程記錄",
+    "lastOutput": "上次輸出",
+    "never": "從未",
+    "tasksCount": "{count} 個工作",
+    "columns": {
+      "lastRun": "上次執行",
+      "assignedTasks": "已指派的工作"
+    },
+    "deleteConfirm": "刪除 {name}",
+    "notRunYet": "檢查尚未執行",
+    "alreadyPassing": "檢查已是正常狀態",
+    "resetAllConfirm": "重設所有檢查狀態"
+  },
+  "history": {
+    "output": "輸出",
+    "columns": {
+      "time": "時間",
+      "action": "動作",
+      "command": "指令碼／命令",
+      "initiatedBy": "啟動者"
+    },
+    "noOutput": "目前沒有可用的輸出"
+  },
+  "notes": {
+    "noNotes": "沒有備註",
+    "addNote": "新增備註",
+    "editNote": "編輯備註",
+    "note": "備註",
+    "deleteConfirm": "確定要刪除備註嗎？"
+  },
+  "software": {
+    "install": "安裝軟體",
+    "uninstall": "解除安裝",
+    "columns": {
+      "publisher": "發行者",
+      "installedOn": "安裝日期",
+      "size": "大小",
+      "version": "版本"
+    }
+  },
+  "summary": {
+    "agentOverdue": "代理程式逾時",
+    "maintenanceMode": "維護模式",
+    "agentVersion": "代理程式 v{version}",
+    "popout": "彈出視窗",
+    "takeControl": "遠端控制",
+    "hardwareDetails": "硬體詳細資料",
+    "publicIp": "公用 IP：{ip}",
+    "lanIp": "LAN IP：{ip}",
+    "checksStatus": "檢查狀態",
+    "checksPassing": "{count} 項檢查正常",
+    "checksFailing": "{count} 項檢查失敗",
+    "checksWarning": "{count} 項檢查警告",
+    "checksInfo": "{count} 項檢查資訊",
+    "checksAwaitingSync": "{count} 項檢查等待首次同步",
+    "customFields": "自訂欄位",
+    "diskFree": "可用 {free}，共 {total}",
+    "remoteBackground": "遠端背景作業"
+  },
+  "winUpdates": {
+    "noUpdates": "沒有 Windows Update",
+    "runScan": "執行更新掃描",
+    "installApproved": "安裝已核准的更新",
+    "actions": {
+      "inherit": "繼承",
+      "approve": "核准",
+      "ignore": "忽略",
+      "nothing": "不採取動作"
+    },
+    "status": {
+      "installed": "已安裝",
+      "pending": "擱置中",
+      "ignored": "已忽略",
+      "missing": "缺少"
+    },
+    "otherSeverity": "其他",
+    "columns": {
+      "severity": "嚴重性"
+    }
+  },
+  "tabs": {
+    "summary": "摘要",
+    "checks": "檢查",
+    "tasks": "工作",
+    "patches": "修補程式",
+    "software": "軟體",
+    "history": "歷程記錄",
+    "notes": "備註",
+    "assets": "資產",
+    "debug": "偵錯",
+    "audit": "稽核"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": "遠端控制",
+  "agentStatus": "TRMM 代理程式狀態：",
+  "restartConnection": "重新啟動連線",
+  "recoverConnection": "復原連線",
+  "repairing": "正在嘗試修復 Mesh 代理程式",
+  "restarting": "正在重新啟動 Mesh 代理程式",
+  "restarted": "Mesh 代理程式服務已重新啟動"
+}

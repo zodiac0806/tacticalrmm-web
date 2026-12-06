@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "title": "SSO 設定",
+    "enable": "啟用 SSO",
+    "blockLocal": "封鎖本機使用者登入",
+    "blockLocalHint": "啟用後，只有擁有 SSO 帳戶的使用者可以登入，本機超級使用者帳戶除外。",
+    "updated": "設定已成功更新"
+  },
+  "callback": {
+    "error": "登入您的提供者時發生錯誤。",
+    "backToLogin": "返回登入頁面"
+  },
+  "accounts": {
+    "title": "{username} 已連結的社群帳戶",
+    "disconnect": "中斷連結",
+    "columns": {
+      "displayName": "顯示名稱",
+      "provider": "提供者",
+      "lastLogin": "上次登入",
+      "dateJoined": "加入日期"
+    },
+    "disconnectConfirm": "確定要中斷社群帳戶：{name} 的連結嗎？",
+    "disconnected": "社群帳戶已成功中斷連結"
+  },
+  "required": "*必填",
+  "providerForm": {
+    "editTitle": "編輯 OIDC 提供者",
+    "addTitle": "新增 OIDC 提供者",
+    "name": "提供者名稱",
+    "nameInvalid": "只允許字母、數字、連字號與底線",
+    "nameHint": "SSO 提供者的唯一識別碼。請避免空格與特殊字元，因為這會成為回呼 URL 的一部分。",
+    "issuerUrl": "簽發者 URL",
+    "issuerUrlHint": "由 SSO 提供者提供的 OpenID Connect 簽發者 URL，通常是提供者代管其 OIDC 設定的基底 URL。",
+    "clientId": "用戶端 ID",
+    "secret": "密鑰",
+    "defaultRole": "預設使用者角色",
+    "defaultRoleHint": "使用者首次透過此提供者登入時所指派的角色。",
+    "edited": "SSO 提供者已編輯！"
+  },
+  "providers": {
+    "title": "SSO 提供者",
+    "enableToAdd": "請先在設定中啟用 SSO，才能新增提供者。",
+    "noData": "尚未新增任何 OIDC 提供者",
+    "copyCallbackUrl": "複製回呼 URL",
+    "copyJsOrigin": "複製授權的 JavaScript 來源",
+    "copyCallbackUrlTooltip": "將回呼 URL 複製到剪貼簿",
+    "columns": {
+      "serverUrl": "伺服器 URL",
+      "callbackUrl": "回呼 URL",
+      "jsOriginUrl": "JavaScript 來源 URL"
+    },
+    "deleteConfirm": "確定要刪除 SSO 提供者：{name} 嗎？",
+    "deleted": "SSO 提供者：{name} 已刪除！",
+    "urlCopied": "URL 已複製！"
+  }
+}

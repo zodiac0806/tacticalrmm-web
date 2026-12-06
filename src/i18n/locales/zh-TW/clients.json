@@ -1,0 +1,70 @@
+{
+  "validation": {
+    "required": "*必填"
+  },
+  "shared": {
+    "new": "新增",
+    "customFields": "自訂欄位",
+    "totalAgents": "代理程式總數"
+  },
+  "clientsForm": {
+    "editing": "編輯 {name}",
+    "adding": "新增用戶端",
+    "defaultFirstSite": "預設的第一個站點"
+  },
+  "clientsManager": {
+    "title": "用戶端管理員",
+    "noClients": "沒有用戶端",
+    "addSite": "新增站點",
+    "showSites": "顯示站點（{count}）",
+    "deleteConfirm": "刪除用戶端：{name}。"
+  },
+  "deleteClient": {
+    "title": "刪除 {name}",
+    "noValidSites": "沒有可供移動代理程式的有效站點。請新增另一個站點後再試一次",
+    "siteToMove": "要移動代理程式至的站點",
+    "selectSite": "選取要將代理程式移動至的站點",
+    "hint": "您要刪除的用戶端已指派代理程式。請在下方選取要將代理程式移動至的站點。",
+    "move": "移動",
+    "deletingClient": "正在刪除用戶端 {name}。{count} 個代理程式將移動至所選站點",
+    "deletingSite": "正在刪除站點 {name}。{count} 個代理程式將移動至所選站點"
+  },
+  "deploymentTable": {
+    "title": "管理部署",
+    "noDeployments": "沒有部署",
+    "viewFlags": "檢視旗標",
+    "columns": {
+      "arch": "架構",
+      "expiry": "到期時間",
+      "created": "建立時間",
+      "flags": "旗標",
+      "downloadLink": "下載連結"
+    },
+    "deleteConfirm": "確定要刪除部署嗎？",
+    "linkCopied": "連結已複製到剪貼簿"
+  },
+  "newDeployment": {
+    "title": "新增部署",
+    "agentType": "代理程式類型",
+    "server": "伺服器",
+    "workstation": "工作站",
+    "expiry": "到期時間",
+    "enableRdp": "啟用 RDP",
+    "enablePing": "啟用 Ping",
+    "disableSleep": "停用睡眠／休眠",
+    "arch": "架構",
+    "bit64": "64 位元",
+    "bit32": "32 位元"
+  },
+  "sitesForm": {
+    "editing": "編輯 {name}",
+    "adding": "新增站點",
+    "clientRequired": "用戶端為必填",
+    "nameRequired": "名稱為必填"
+  },
+  "sitesTable": {
+    "title": "{name} 的站點",
+    "noSites": "沒有站點",
+    "deleteConfirm": "刪除站點：{name}。"
+  }
+}

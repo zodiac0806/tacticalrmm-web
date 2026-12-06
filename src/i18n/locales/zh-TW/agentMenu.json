@@ -1,0 +1,67 @@
+{
+  "actionMenu": {
+    "editAgent": "編輯 {hostname}",
+    "pendingActions": "代理程式擱置中的動作",
+    "takeControl": "遠端控制",
+    "runUrlAction": "執行 URL 動作",
+    "sendCommand": "傳送命令",
+    "runScript": "執行指令碼",
+    "runFavoritedScript": "執行我的最愛指令碼",
+    "remoteBackground": "遠端背景作業",
+    "disableMaintenance": "停用維護模式",
+    "enableMaintenance": "啟用維護模式",
+    "patchManagement": "修補程式管理",
+    "runPatchScan": "執行修補程式狀態掃描",
+    "installPatchesNow": "立即安裝修補程式",
+    "runChecks": "執行檢查",
+    "wakeUp": "喚醒（WoL）",
+    "reboot": "重新開機",
+    "now": "立即",
+    "later": "稍後",
+    "shutdown": "關機",
+    "assignPolicy": "指派自動化原則",
+    "reporting": "報表",
+    "agentRecovery": "代理程式復原",
+    "removeAgent": "移除代理程式",
+    "rebootConfirm": "立即重新開機 {hostname}",
+    "vnc": {
+      "title": "VNC 伺服器連接埠",
+      "message": "輸入 VNC 伺服器連接埠：",
+      "launch": "啟動"
+    },
+    "offline": {
+      "title": "代理程式離線",
+      "message": "無法連線到 {hostname}。要繼續解除安裝嗎？若繼續，必須在該電腦上手動解除安裝代理程式。"
+    },
+    "confirm": {
+      "shutdownVerb": "關機",
+      "shutdownTitle": "確認關機",
+      "deletionVerb": "刪除",
+      "deletionTitle": "確認刪除",
+      "uninstall": "解除安裝"
+    },
+    "notify": {
+      "maintenanceDisabled": "已停用 {hostname} 的維護模式",
+      "maintenanceEnabled": "已啟用 {hostname} 的維護模式",
+      "scanSoon": "即將在 {hostname} 上執行掃描",
+      "restarting": "{hostname} 即將重新啟動",
+      "shuttingDown": "{hostname} 即將關機",
+      "somethingWentWrong": "發生錯誤"
+    }
+  },
+  "confirmYes": {
+    "message": "請在下方輸入框中輸入 {yes}，以確認對 {hostname} 執行{action}。",
+    "defaultTitle": "確認動作",
+    "inputLabel": "輸入 yes 以確認"
+  },
+  "alertsIcon": {
+    "noNewAlerts": "沒有新警示",
+    "snooze": "延後警示",
+    "resolve": "解決警示",
+    "viewAll": "檢視所有警示（{count}）",
+    "snoozeTitle": "延後警示",
+    "snoozeMessage": "要延後警示幾天？",
+    "snoozed": "警示已延後 {days} 天",
+    "resolved": "警示已解決"
+  }
+}
