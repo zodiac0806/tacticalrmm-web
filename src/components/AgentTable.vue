@@ -13,7 +13,7 @@
       :filter-method="filterTable"
       :columns="columns"
       :visible-columns="visibleColumns"
-      row-key="id"
+      row-key="agent_id"
       binary-state-sort
       virtual-scroll
       v-model:pagination="pagination"
@@ -450,8 +450,8 @@ export default {
     // drop selected rows that are no longer in the list (e.g. after a refresh)
     agents(rows) {
       if (this.selected.length === 0) return;
-      const ids = new Set(rows.map((r) => r.id));
-      const kept = this.selected.filter((r) => ids.has(r.id));
+      const ids = new Set(rows.map((r) => r.agent_id));
+      const kept = this.selected.filter((r) => ids.has(r.agent_id));
       if (kept.length !== this.selected.length) this.selected = kept;
     },
   },
