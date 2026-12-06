@@ -20,7 +20,45 @@
       :rows-per-page-options="[0]"
       :no-data-label="$t('agentTable.noAgents')"
       :loading="agentTableLoading"
+      selection="multiple"
+      v-model:selected="selected"
+      hide-selected-banner
     >
+      <!-- selection toolbar -->
+      <template v-if="selected.length > 0" v-slot:top>
+        <div class="row items-center q-gutter-sm full-width selection-bar">
+          <q-icon name="checklist" size="sm" color="primary" />
+          <span class="text-weight-medium">{{
+            $t("agentTable.selection.selectedCount", {
+              count: selected.length,
+            })
+          }}</span>
+          <q-space />
+          <q-btn
+            dense
+            unelevated
+            color="primary"
+            icon="fas fa-terminal"
+            :label="$t('agentTable.selection.runScript')"
+            @click="showBulkAction('script')"
+          />
+          <q-btn
+            dense
+            unelevated
+            color="primary"
+            icon="fas fa-terminal"
+            :label="$t('agentTable.selection.sendCommand')"
+            @click="showBulkAction('command')"
+          />
+          <q-btn
+            dense
+            flat
+            icon="close"
+            :label="$t('agentTable.selection.clear')"
+            @click="clearSelection"
+          />
+        </div>
+      </template>
       <!-- header slots -->
       <template v-slot:header-cell-smsalert="props">
         <q-th auto-width :props="props">
@@ -96,6 +134,17 @@
           <q-menu context-menu>
             <AgentActionMenu :agent="props.row" />
           </q-menu>
+          <q-td auto-width @click.stop @dblclick.stop>
+            <q-checkbox
+              dense
+              v-model="props.selected"
+              :aria-label="
+                $t('agentTable.selection.selectRow', {
+                  hostname: props.row.hostname,
+                })
+              "
+            />
+          </q-td>
           <q-td>
             <q-checkbox
               v-if="
@@ -374,6 +423,7 @@ import PendingActions from "@/components/logs/PendingActions.vue";
 import AgentActionMenu from "@/components/agents/AgentActionMenu.vue";
 import { runURLAction } from "@/api/core";
 import { runTakeControl, runRemoteBackground } from "@/api/agents";
+import BulkAction from "@/components/modals/agents/BulkAction.vue";
 
 export default {
   name: "AgentTable",
@@ -385,6 +435,7 @@ export default {
   mixins: [mixins],
   data() {
     return {
+      selected: [],
       pagination: {
         rowsPerPage: 0,
         sortBy: "hostname",
@@ -395,7 +446,28 @@ export default {
       sms_overdue_text: this.$t("agentTable.overdueTooltip.sms"),
     };
   },
+  watch: {
+    // drop selected rows that are no longer in the list (e.g. after a refresh)
+    agents(rows) {
+      if (this.selected.length === 0) return;
+      const ids = new Set(rows.map((r) => r.id));
+      const kept = this.selected.filter((r) => ids.has(r.id));
+      if (kept.length !== this.selected.length) this.selected = kept;
+    },
+  },
   methods: {
+    clearSelection() {
+      this.selected = [];
+    },
+    showBulkAction(mode) {
+      this.$q.dialog({
+        component: BulkAction,
+        componentProps: {
+          mode: mode,
+          agents: this.selected.map((r) => r.agent_id),
+        },
+      });
+    },
     filterTable(rows, terms, cols, cellValue) {
       const hiddenFields = [
         "version",

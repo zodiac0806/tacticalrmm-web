@@ -1,5 +1,13 @@
 {
   "noAgents": "No Agents",
+  "selection": {
+    "selectedCount": "{count} selected",
+    "runScript": "Run Script",
+    "sendCommand": "Send Command",
+    "clear": "Clear Selection",
+    "selectAll": "Select all in current list",
+    "selectRow": "Select {hostname}"
+  },
   "headers": {
     "checksStatus": "Checks Status",
     "patchesPending": "Patches Pending",

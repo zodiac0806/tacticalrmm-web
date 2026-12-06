@@ -321,6 +321,8 @@ export default defineComponent({
   emits: [...useDialogPluginComponent.emits],
   props: {
     mode: !String,
+    // optional list of agent_ids to preselect (target defaults to "agents")
+    agents: { type: Array, default: null },
   },
   setup(props) {
     const shellOptions = computed(() => {
@@ -372,7 +374,7 @@ export default defineComponent({
     // bulk action logic
     const state = reactive({
       mode: props.mode,
-      target: "client",
+      target: props.agents && props.agents.length ? "agents" : "client",
       monType: "all",
       osType: "windows",
       cmd: "",
@@ -394,6 +396,10 @@ export default defineComponent({
     });
     const loading = ref(false);
     const collector = ref(false);
+
+    // prefill selected agents; set before the target watcher is registered
+    // so its reset (which only fires on later changes) doesn't clear them
+    if (props.agents && props.agents.length) agents.value = [...props.agents];
 
     watch(
       () => state.target,

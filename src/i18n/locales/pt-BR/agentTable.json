@@ -1,5 +1,13 @@
 {
   "noAgents": "Nenhum agente",
+  "selection": {
+    "selectedCount": "{count} selecionado(s)",
+    "runScript": "Executar Script",
+    "sendCommand": "Enviar Comando",
+    "clear": "Limpar Seleção",
+    "selectAll": "Selecionar todos da lista atual",
+    "selectRow": "Selecionar {hostname}"
+  },
   "headers": {
     "checksStatus": "Status das Verificações",
     "patchesPending": "Patches Pendentes",
