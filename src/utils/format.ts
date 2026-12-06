@@ -127,10 +127,18 @@ export function formatScriptOptions(data: Script[]): Option[] {
       .get(cat)!
       .sort((a, b) => a.name.localeCompare(b.name));
     scripts.forEach((script) => {
+      // user-defined scripts may carry a localized title on the first line of
+      // the description; show it as the label and keep the name as a caption
+      const title =
+        script.script_type === "userdefined"
+          ? script.description?.split(/\r?\n/)[0]?.trim()
+          : "";
       const option: Option = {
         img_right: script.script_type === "builtin" ? trmmLogo : undefined,
-        label: script.name,
+        label: title || script.name,
+        caption: title && title !== script.name ? script.name : undefined,
         value: script.id,
+        description: script.description,
         default_timeout: script.default_timeout,
         args: script.args,
         env_vars: script.env_vars,

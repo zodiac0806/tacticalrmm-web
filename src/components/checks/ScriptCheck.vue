@@ -46,7 +46,7 @@
         <q-card-section>
           <q-select
             dense
-            :label="envVarsLabel"
+            :label="$t('agentModals.shared.envVarsLabel')"
             filled
             v-model="state.env_vars"
             use-input
@@ -145,7 +145,6 @@ import { useDialogPluginComponent } from "quasar";
 import { useCheckModal } from "@/composables/checks";
 import { useScriptDropdown } from "@/composables/scripts";
 import { validateRetcode } from "@/utils/validation";
-import { envVarsLabel } from "@/constants/constants";
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
@@ -204,7 +203,6 @@ export default {
       failOptions,
       filterByPlatformOptions,
       severityOptions,
-      envVarsLabel,
 
       // methods
       submit,

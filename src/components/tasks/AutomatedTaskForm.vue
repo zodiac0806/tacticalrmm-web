@@ -144,7 +144,7 @@
                   v-if="actionType === 'script'"
                   class="col-3"
                   dense
-                  :label="envVarsLabel"
+                  :label="$t('agentModals.shared.envVarsLabel')"
                   filled
                   v-model="defaultEnvVars"
                   use-input
@@ -860,7 +860,6 @@ import { useCheckDropdown } from "@/composables/checks";
 import { useCustomFieldDropdown } from "@/composables/core";
 import { notifySuccess, notifyError } from "@/utils/notify";
 import { validateTimePeriod } from "@/utils/validation";
-import { envVarsLabel } from "@/constants/constants";
 import { t } from "@/i18n";
 import {
   convertPeriodToSeconds,
@@ -1313,7 +1312,6 @@ export default defineComponent({
       monthOptions,
       taskTypeOptions,
       taskInstancePolicyOptions,
-      envVarsLabel,
       plat_options,
 
       // methods

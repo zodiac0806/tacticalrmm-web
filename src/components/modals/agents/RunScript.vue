@@ -79,12 +79,16 @@
             hide-dropdown-icon
             input-debounce="0"
             new-value-mode="add"
-          />
+          >
+            <template v-if="syntax" v-slot:hint>
+              <span style="white-space: pre-line">{{ syntax }}</span>
+            </template>
+          </tactical-dropdown>
         </q-card-section>
         <q-card-section>
           <tactical-dropdown
             v-model="state.env_vars"
-            :label="envVarsLabel"
+            :label="$t('agentModals.shared.envVarsLabel')"
             filled
             use-input
             multiple
@@ -155,7 +159,7 @@
             v-model="state.run_as_user"
             :label="$t('agentModals.shared.runAsUser')"
           >
-            <q-tooltip>{{ runAsUserToolTip }}</q-tooltip>
+            <q-tooltip>{{ $t("agentModals.shared.runAsUserTooltip") }}</q-tooltip>
           </q-checkbox>
           <q-checkbox
             v-if="!hosted"
@@ -262,7 +266,6 @@ import { useScriptDropdown } from "@/composables/scripts";
 import { useCustomFieldDropdown } from "@/composables/core";
 import { runScript } from "@/api/agents";
 import { notifySuccess } from "@/utils/notify";
-import { envVarsLabel, runAsUserToolTip } from "@/constants/constants";
 import { useI18n } from "vue-i18n";
 
 //ui imports

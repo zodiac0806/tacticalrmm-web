@@ -38,6 +38,9 @@
           <q-item-label>{{
             mapOptions ? scope.opt.label : scope.opt
           }}</q-item-label>
+          <q-item-label v-if="mapOptions && scope.opt.caption" caption>{{
+            scope.opt.caption
+          }}</q-item-label>
         </q-item-section>
         <q-item-section
           v-if="
@@ -102,7 +105,9 @@ export default {
           else
             filteredOptions.value = props.options.filter((v) => {
               return !v.category
-                ? v.label.toLowerCase().indexOf(needle) > -1
+                ? v.label.toLowerCase().indexOf(needle) > -1 ||
+                    (!!v.caption &&
+                      v.caption.toLowerCase().indexOf(needle) > -1)
                 : false;
             });
         }
