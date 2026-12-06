@@ -15,7 +15,7 @@
   "total": "總計：{count}",
   "offline": "離線：{count}",
   "preferences": "偏好設定",
-  "account": "帳號",
+  "account": "帳戶",
   "resetPassword": "重設密碼",
   "reset2fa": "重設 2FA",
   "reset2faConfirm": "確定要重設您的 2FA 權杖嗎？",

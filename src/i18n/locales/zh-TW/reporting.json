@@ -135,7 +135,7 @@
     "attachmentNameHint": "請勿包含副檔名。",
     "body": "本文",
     "bodyHint": "留空時的預設值：'Your report is attached.'",
-    "includeReportLink": "包含可線上檢視報表的直接連結（需要 TRMM 帳號驗證）。",
+    "includeReportLink": "包含可線上檢視報表的直接連結（需要 TRMM 帳戶驗證）。",
     "includeReportLinkTooltip": "連結會自動加在電子郵件本文的結尾。",
     "subject": "主旨",
     "subjectHint": "留空時的預設值：'Scheduled Report: <報表名稱>'",
