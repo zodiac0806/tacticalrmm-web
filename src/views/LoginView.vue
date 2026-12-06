@@ -22,7 +22,14 @@
               </q-select>
             </div>
             <div class="text-center q-pt-lg">
-              <div class="col text-h4 ellipsis">Tactical RMM</div>
+              <img
+                :src="BRAND_LOGO_URL"
+                :alt="BRAND_NAME"
+                height="96"
+                class="q-mb-sm"
+              />
+              <div class="col text-h5 text-weight-medium">{{ BRAND_NAME }}</div>
+              <div class="col text-caption text-grey-7">Tactical RMM</div>
             </div>
           </q-card-section>
           <q-card-section>
@@ -129,6 +136,7 @@ import { type QForm, useQuasar } from "quasar";
 import { useAuthStore } from "@/stores/auth";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
+import { BRAND_LOGO_URL, BRAND_NAME } from "@/branding";
 import { SUPPORTED_LOCALES, getLocale, setLocale } from "@/i18n";
 import {
   openSSOProviderRedirect,

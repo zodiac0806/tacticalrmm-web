@@ -59,8 +59,16 @@
           <q-tooltip>{{ $t("layout.backToDashboard") }}</q-tooltip>
         </q-btn>
         <q-toolbar-title>
-          Tactical RMM<span class="text-overline q-ml-sm"
-            >v{{ currentTRMMVersion }}</span
+          <img
+            :src="BRAND_LOGO_URL"
+            :alt="BRAND_NAME"
+            height="32"
+            class="q-mr-sm"
+            style="vertical-align: middle"
+          />
+          <span class="text-h6 text-weight-medium">{{ BRAND_NAME }}</span>
+          <span class="text-overline q-ml-md"
+            >Tactical RMM v{{ currentTRMMVersion }}</span
           >
           <!-- update check -->
           <q-chip
@@ -247,6 +255,7 @@ import AlertsIcon from "@/components/AlertsIcon.vue";
 import UserPreferences from "@/components/modals/coresettings/UserPreferences.vue";
 import ResetPass from "@/components/accounts/ResetPass.vue";
 import { useI18n } from "vue-i18n";
+import { BRAND_LOGO_URL, BRAND_NAME } from "@/branding";
 
 const store = useStore();
 const $q = useQuasar();
