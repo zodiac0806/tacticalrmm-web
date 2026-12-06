@@ -18,6 +18,8 @@ import { baseCompile } from "@intlify/message-compiler";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const localesDir = path.join(root, "src", "i18n", "locales");
 const BASE = "en-US";
+// 不提供的語系：檔案保留在 repo（方便 rebase 上游），但不載入也不檢查
+const EXCLUDED = ["pt-BR"];
 
 const args = process.argv.slice(2);
 const onlyIdx = args.indexOf("--locale");
@@ -74,7 +76,7 @@ function compileCheck(locale, key, msg) {
 
 const locales = fs
   .readdirSync(localesDir, { withFileTypes: true })
-  .filter((d) => d.isDirectory())
+  .filter((d) => d.isDirectory() && !EXCLUDED.includes(d.name))
   .map((d) => d.name);
 if (!locales.includes(BASE)) {
   console.error(`missing base locale ${BASE}`);
