@@ -129,7 +129,6 @@ import { type QForm, useQuasar } from "quasar";
 import { useAuthStore } from "@/stores/auth";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
-import axios from "axios";
 import { SUPPORTED_LOCALES, getLocale, setLocale } from "@/i18n";
 import {
   openSSOProviderRedirect,
@@ -147,17 +146,15 @@ const auth = useAuthStore();
 // setup router
 const router = useRouter();
 
-// language (saved to the user's profile after login)
+// language (stored only in this browser, localStorage "trmm_locale")
 const { t } = useI18n();
 const language = ref(getLocale());
-const languageChanged = ref(false);
 const languageOptions = SUPPORTED_LOCALES.map((l) => ({
   label: l.label,
   value: l.value,
 }));
 
 async function changeLanguage(value: string) {
-  languageChanged.value = true;
   await setLocale(value);
 }
 
@@ -193,13 +190,6 @@ async function checkCreds() {
 async function onSubmit() {
   try {
     await auth.login({ ...credentials, twofactor: twofactor.value });
-    if (languageChanged.value) {
-      try {
-        await axios.patch("/accounts/users/ui/", { language: language.value });
-      } catch (e) {
-        console.error(e);
-      }
-    }
     if (auth.next) {
       router.push(auth.next);
       auth.next = null;

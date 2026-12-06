@@ -251,7 +251,7 @@
 
 <script>
 import { openURL } from "quasar";
-import { SUPPORTED_LOCALES, setLocale } from "@/i18n";
+import { SUPPORTED_LOCALES, getStoredLocale, setLocale } from "@/i18n";
 import { loadingBarColors } from "@/mixins/data";
 import mixins from "@/mixins/mixins";
 
@@ -276,7 +276,7 @@ export default {
       urlActions: [],
       clear_search_when_switching: true,
       date_format: "",
-      language: "",
+      language: getStoredLocale(),
       languageOptions: [
         { label: this.$t("common.languageAuto"), value: "" },
         ...SUPPORTED_LOCALES.map((l) => ({ label: l.label, value: l.value })),
@@ -365,7 +365,6 @@ export default {
         this.dash_warning_color = r.data.dash_warning_color;
         this.clear_search_when_switching = r.data.clear_search_when_switching;
         this.date_format = r.data.date_format;
-        this.language = r.data.language || "";
       });
     },
     editUserPrefs() {
@@ -388,10 +387,10 @@ export default {
         dash_warning_color: this.dash_warning_color,
         clear_search_when_switching: this.clear_search_when_switching,
         date_format: this.date_format,
-        language: this.language,
       };
       this.$axios.patch("/accounts/users/ui/", data).then(async () => {
         this.notifySuccess(this.$t("preferences.saved"));
+        // language is stored only in this browser (not sent to the backend);
         // reload so every screen picks up the new language
         if (await setLocale(this.language)) {
           window.location.reload();

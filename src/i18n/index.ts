@@ -31,6 +31,7 @@ const STORAGE_KEY = "trmm_locale";
 export const SUPPORTED_LOCALES: LocaleOption[] = [
   { value: "en-US", label: "English", quasarLang: "en-US" },
   { value: "pt-BR", label: "Português (Brasil)", quasarLang: "pt-BR" },
+  { value: "zh-TW", label: "繁體中文", quasarLang: "zh-TW" },
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -107,6 +108,7 @@ const quasarLangs: Record<string, () => Promise<{ default: QuasarLanguage }>> =
   {
     "en-US": () => import("quasar/lang/en-US"),
     "pt-BR": () => import("quasar/lang/pt-BR"),
+    "zh-TW": () => import("quasar/lang/zh-TW"),
   };
 
 async function setQuasarLang(locale: string) {
@@ -167,12 +169,21 @@ export async function setLocale(
   return changed;
 }
 
+/** The language explicitly chosen in this browser ("" = automatic). */
+export function getStoredLocale(): string {
+  const stored = readStoredLocale();
+  return stored && isSupported(stored) ? stored : "";
+}
+
 /**
  * Applies the language saved in the user's profile (from /core/dashinfo/).
  * Strings computed when components are created only update after a reload,
  * so the page is reloaded when the language changes.
+ * This fork stores the language only in the browser: when the backend sends
+ * no `language` field (undefined) the local choice is left untouched.
  */
 export async function syncUserLocale(preference: string | null | undefined) {
+  if (preference === undefined) return;
   if (await setLocale(preference)) window.location.reload();
 }
 
