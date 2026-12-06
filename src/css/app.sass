@@ -24,3 +24,133 @@
   display: none
   width: 0
   height: 0
+
+// ---------------------------------------------------------------
+// 簡潔現代：字型、圓角、柔和陰影、焦點框（深色模式用 body.body--dark 另寫）
+// ---------------------------------------------------------------
+$app-font: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif
+$focus-light: #1F4E8C
+$focus-dark: #8DB4F0
+
+body
+  font-family: $app-font
+
+body:not(.body--dark)
+  background: #F4F6FA
+  color: #1F2937
+
+// 卡片、對話框、選單
+.q-card
+  border-radius: 12px
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08)
+
+.q-card > .q-bar:first-child
+  border-radius: 12px 12px 0 0
+
+.q-menu
+  border-radius: 10px
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12)
+
+.q-dialog__inner > div
+  border-radius: 12px
+
+.q-btn
+  border-radius: 8px
+
+.q-field--outlined .q-field__control,
+.q-field--filled .q-field__control
+  border-radius: 8px
+
+.q-tooltip
+  border-radius: 8px
+
+// 表格：保留 dense 資訊密度，列高略放寬
+.q-table__container
+  border-radius: 12px
+
+body:not(.body--dark) .q-table__container
+  background: #FFFFFF
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06)
+
+body.body--dark .q-table__container
+  background: #1B2029
+
+.q-table--dense .q-table tbody td
+  height: 34px
+
+.agents-tbl-sticky .q-table__top
+  padding: 8px 12px
+
+.selection-bar
+  min-height: 36px
+
+// 頂列（淺色白底細底線，深色用深色表面）
+.app-header
+  background: #FFFFFF
+  color: #1F2937
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12)
+  .q-toolbar
+    min-height: 56px
+    padding: 0 16px
+
+body.body--dark .app-header
+  background: #1B2029
+  color: #E5E9F0
+  border-bottom-color: rgba(255, 255, 255, 0.12)
+
+.app-version
+  font-size: 0.75rem
+  letter-spacing: 0.02em
+  color: #4B5563
+
+body.body--dark .app-version
+  color: #B6BECB
+
+// 檔案列（FileBar）：扁平、留白多
+.file-bar
+  .q-bar
+    height: 44px
+    padding: 0 12px
+    background: transparent
+    border-bottom: 1px solid rgba(15, 23, 42, 0.10)
+  .q-btn
+    padding: 4px 12px
+
+body.body--dark .file-bar .q-bar
+  border-bottom-color: rgba(255, 255, 255, 0.12)
+
+// 鍵盤焦點可見（Quasar 預設把 outline 移除）
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible,
+.q-btn:focus-visible,
+.q-item:focus-visible,
+.q-tab:focus-visible,
+.q-checkbox:focus-visible,
+.q-toggle:focus-visible,
+.q-radio:focus-visible
+  outline: 2px solid $focus-light !important
+  outline-offset: 2px !important
+
+body.body--dark
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible,
+  .q-btn:focus-visible,
+  .q-item:focus-visible,
+  .q-tab:focus-visible,
+  .q-checkbox:focus-visible,
+  .q-toggle:focus-visible,
+  .q-radio:focus-visible
+    outline-color: $focus-dark !important
+
+@media (prefers-reduced-motion: reduce)
+  *,
+  *::before,
+  *::after
+    animation-duration: 0.01ms !important
+    animation-iteration-count: 1 !important
+    transition-duration: 0.01ms !important
+    scroll-behavior: auto !important

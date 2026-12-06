@@ -119,12 +119,16 @@
             hide-dropdown-icon
             input-debounce="0"
             new-value-mode="add"
-          />
+          >
+            <template v-if="syntax" v-slot:hint>
+              <span style="white-space: pre-line">{{ syntax }}</span>
+            </template>
+          </tactical-dropdown>
         </q-card-section>
         <q-card-section v-if="mode === 'script'" class="q-pt-none">
           <tactical-dropdown
             v-model="state.env_vars"
-            :label="envVarsLabel"
+            :label="$t('agentModals.shared.envVarsLabel')"
             filled
             use-input
             multiple
@@ -171,7 +175,7 @@
             v-model="state.run_as_user"
             :label="$t('agentModals.shared.runAsUser')"
           >
-            <q-tooltip>{{ runAsUserToolTip }}</q-tooltip>
+            <q-tooltip>{{ $t("agentModals.shared.runAsUserTooltip") }}</q-tooltip>
           </q-checkbox>
         </q-card-section>
 
@@ -280,7 +284,6 @@ import { useCustomFieldDropdown } from "@/composables/core";
 import { runBulkAction } from "@/api/agents";
 import { notifySuccess } from "@/utils/notify";
 import { cmdPlaceholder } from "@/composables/agents";
-import { envVarsLabel, runAsUserToolTip } from "@/constants/constants";
 import { t } from "@/i18n";
 
 // ui imports
@@ -318,6 +321,8 @@ export default defineComponent({
   emits: [...useDialogPluginComponent.emits],
   props: {
     mode: !String,
+    // optional list of agent_ids to preselect (target defaults to "agents")
+    agents: { type: Array, default: null },
   },
   setup(props) {
     const shellOptions = computed(() => {
@@ -369,7 +374,7 @@ export default defineComponent({
     // bulk action logic
     const state = reactive({
       mode: props.mode,
-      target: "client",
+      target: props.agents && props.agents.length ? "agents" : "client",
       monType: "all",
       osType: "windows",
       cmd: "",
@@ -391,6 +396,10 @@ export default defineComponent({
     });
     const loading = ref(false);
     const collector = ref(false);
+
+    // prefill selected agents; set before the target watcher is registered
+    // so its reset (which only fires on later changes) doesn't clear them
+    if (props.agents && props.agents.length) agents.value = [...props.agents];
 
     watch(
       () => state.target,
@@ -475,8 +484,6 @@ export default defineComponent({
       osTypeOptions,
       targetOptions,
       patchModeOptions,
-      runAsUserToolTip,
-      envVarsLabel,
       syntax,
 
       //computed

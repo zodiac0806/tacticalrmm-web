@@ -1,10 +1,8 @@
 <template>
   <q-layout>
     <q-page-container>
-      <q-page class="flex bg-image flex-center">
-        <q-card
-          v-bind:style="$q.screen.lt.sm ? { width: '80%' } : { width: '30%' }"
-        >
+      <q-page class="flex bg-image flex-center q-pa-md">
+        <q-card class="login-card">
           <q-card-section>
             <div class="row justify-end">
               <q-select
@@ -29,7 +27,7 @@
                 class="q-mb-sm"
               />
               <div class="col text-h5 text-weight-medium">{{ BRAND_NAME }}</div>
-              <div class="col text-caption text-grey-7">Tactical RMM</div>
+              <div class="col text-caption login-sub">Tactical RMM</div>
             </div>
           </q-card-section>
           <q-card-section>
@@ -225,11 +223,25 @@ onMounted(async () => {
 
 <style>
 .bg-image {
+  background-image: linear-gradient(135deg, #eef3fa 0%, #dce8f7 100%);
+}
+body.body--dark .bg-image {
   background-image: linear-gradient(
-    90deg,
-    rgba(20, 20, 29, 1) 0%,
-    rgba(38, 42, 56, 1) 49%,
-    rgba(15, 18, 20, 1) 100%
+    135deg,
+    rgba(18, 22, 29, 1) 0%,
+    rgba(30, 36, 48, 1) 100%
   );
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 8px 16px;
+  border-radius: 16px;
+}
+.login-sub {
+  color: #4b5563;
+}
+body.body--dark .login-sub {
+  color: #b6becb;
 }
 </style>

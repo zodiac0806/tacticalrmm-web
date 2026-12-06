@@ -455,6 +455,7 @@
               </q-input>
             </div>
             <AgentTable
+              ref="agentTable"
               :agents="filteredAgents"
               :columns="columns"
               :search="search"
@@ -683,9 +684,11 @@ export default {
       else if (newVal.length < this.filterTextLength) this.clearFilter();
     },
     selectedTree() {
+      this.$refs.agentTable?.clearSelection();
       if (this.clearSearchWhenSwitching) this.clearFilter();
     },
     tab() {
+      this.$refs.agentTable?.clearSelection();
       this.$store.dispatch("loadAgents");
     },
   },

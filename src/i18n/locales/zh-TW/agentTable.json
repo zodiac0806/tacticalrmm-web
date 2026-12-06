@@ -1,5 +1,13 @@
 {
   "noAgents": "沒有代理程式",
+  "selection": {
+    "selectedCount": "已選 {count} 台",
+    "runScript": "執行指令碼",
+    "sendCommand": "傳送命令",
+    "clear": "清除選取",
+    "selectAll": "全選目前列表",
+    "selectRow": "選取 {hostname}"
+  },
   "headers": {
     "checksStatus": "檢查狀態",
     "patchesPending": "擱置中的修補程式",

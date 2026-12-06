@@ -1,6 +1,6 @@
 <template>
   <q-layout view="hHh lpR fFf">
-    <q-header elevated class="bg-grey-9 text-white">
+    <q-header class="app-header">
       <q-banner
         v-if="needRefresh"
         inline-actions
@@ -66,8 +66,8 @@
             class="q-mr-sm"
             style="vertical-align: middle"
           />
-          <span class="text-h6 text-weight-medium">{{ BRAND_NAME }}</span>
-          <span class="text-overline q-ml-md"
+          <span class="text-h6 text-weight-medium gt-xs">{{ BRAND_NAME }}</span>
+          <span class="app-version q-ml-md gt-sm"
             >Tactical RMM v{{ currentTRMMVersion }}</span
           >
           <!-- update check -->
