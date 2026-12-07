@@ -18,6 +18,6 @@
   "account": "帳戶",
   "resetPassword": "重設密碼",
   "reset2fa": "重設 2FA",
-  "reset2faConfirm": "確定要重設您的 2FA 權杖嗎？",
+  "reset2faConfirm": "確定要重設您的 2FA 驗證嗎？",
   "logout": "登出"
 }
