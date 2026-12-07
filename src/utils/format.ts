@@ -1,5 +1,6 @@
 import { date } from "quasar";
 import { validateTimePeriod } from "@/utils/validation";
+import { sortScriptCategories, compareScripts } from "@/utils/scriptSort";
 import trmmLogo from "@/assets/trmm_256.png";
 import { t } from "@/i18n";
 
@@ -96,12 +97,10 @@ function _formatOptions<T extends { [key: string]: any }>(
 
 export function formatScriptOptions(data: Script[]): Option[] {
   const categoryMap = new Map<string, Script[]>();
-  let hasUnassigned = false;
   const unassigned = t("utils.unassigned");
 
   data.forEach((script) => {
     const category = script.category || unassigned;
-    if (!script.category) hasUnassigned = true;
 
     if (!categoryMap.has(category)) {
       categoryMap.set(category, []);
@@ -109,23 +108,17 @@ export function formatScriptOptions(data: Script[]): Option[] {
     categoryMap.get(category)!.push(script);
   });
 
-  const categories = Array.from(categoryMap.keys());
-  if (hasUnassigned) {
-    // Ensure "Unassigned" is the last category
-    const index = categories.indexOf(unassigned);
-    categories.splice(index, 1);
-    categories.push(unassigned);
-  }
-
-  categories.sort();
+  const categories = sortScriptCategories(
+    Array.from(categoryMap.keys()),
+    data,
+    unassigned,
+  );
 
   const options: Option[] = [];
   categories.forEach((cat) => {
     options.push({ category: cat });
 
-    const scripts = categoryMap
-      .get(cat)!
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const scripts = categoryMap.get(cat)!.sort(compareScripts);
     scripts.forEach((script) => {
       // user-defined scripts may carry a localized title on the first line of
       // the description; show it as the label and keep the name as a caption
