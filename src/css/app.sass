@@ -122,7 +122,7 @@ body.body--dark .file-bar .q-bar
 // 鍵盤焦點可見（Quasar 預設把 outline 移除）
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
+input:not(.q-field__native):focus-visible,
 [tabindex]:focus-visible,
 .q-btn:focus-visible,
 .q-item:focus-visible,
@@ -136,7 +136,7 @@ input:focus-visible,
 body.body--dark
   a:focus-visible,
   button:focus-visible,
-  input:focus-visible,
+  input:not(.q-field__native):focus-visible,
   [tabindex]:focus-visible,
   .q-btn:focus-visible,
   .q-item:focus-visible,
