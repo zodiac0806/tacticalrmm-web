@@ -3,6 +3,6 @@
   "password": "密碼",
   "login": "登入",
   "sso": "使用 SSO 登入",
-  "twoFactor": "雙因素驗證權杖",
+  "twoFactor": "雙因素驗證碼",
   "required": "此欄位為必填"
 }
