@@ -38,7 +38,7 @@
           }}</q-tooltip>
         </q-btn>
       </q-bar>
-      <q-form @submit.prevent="sendScript">
+      <q-form greedy @submit.prevent="sendScript">
         <q-card-section>
           <tactical-dropdown
             :rules="[
@@ -69,6 +69,15 @@
             </template>
           </tactical-dropdown>
         </q-card-section>
+        <q-card-section v-if="parsedSyntax">
+          <script-params-form
+            :key="state.script"
+            ref="paramsForm"
+            :parsed="parsedSyntax"
+            :args="state.args"
+            :env-vars="state.env_vars"
+          />
+        </q-card-section>
         <q-card-section>
           <tactical-dropdown
             v-model="state.args"
@@ -80,7 +89,7 @@
             input-debounce="0"
             new-value-mode="add"
           >
-            <template v-if="syntax" v-slot:hint>
+            <template v-if="syntax && !parsedSyntax" v-slot:hint>
               <span style="white-space: pre-line">{{ syntax }}</span>
             </template>
           </tactical-dropdown>
@@ -159,7 +168,9 @@
             v-model="state.run_as_user"
             :label="$t('agentModals.shared.runAsUser')"
           >
-            <q-tooltip>{{ $t("agentModals.shared.runAsUserTooltip") }}</q-tooltip>
+            <q-tooltip>{{
+              $t("agentModals.shared.runAsUserTooltip")
+            }}</q-tooltip>
           </q-checkbox>
           <q-checkbox
             v-if="!hosted"
@@ -271,6 +282,7 @@ import { useI18n } from "vue-i18n";
 //ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
 import ScriptOutputCopyClip from "@/components/scripts/ScriptOutputCopyClip.vue";
+import ScriptParamsForm from "@/components/scripts/ScriptParamsForm.vue";
 
 // types
 import type { Agent } from "@/types/agents";
@@ -314,6 +326,7 @@ const {
   defaultArgs,
   defaultEnvVars,
   syntax,
+  parsedSyntax,
   link,
 } = useScriptDropdown({
   script: props.script,
@@ -340,13 +353,27 @@ const state = ref({
 const ret = ref(null);
 const loading = ref(false);
 const maximized = ref(false);
+const paramsForm = ref<InstanceType<typeof ScriptParamsForm> | null>(null);
 
 async function sendScript() {
   ret.value = null;
   loading.value = true;
 
-  ret.value = await runScript(props.agent.agent_id, state.value);
-  loading.value = false;
+  // form values are merged into a copy only, never into the visible fields
+  const payload = {
+    ...state.value,
+    ...paramsForm.value?.apply(state.value.args, state.value.env_vars),
+  };
+
+  try {
+    ret.value = await runScript(props.agent.agent_id, payload);
+  } catch {
+    // the axios interceptor already notified; rethrowing would log the
+    // request body (and any secret env vars) to the console
+    return;
+  } finally {
+    loading.value = false;
+  }
   if (state.value.output === "forget") {
     onDialogHide();
     if (ret.value) notifySuccess(ret.value);

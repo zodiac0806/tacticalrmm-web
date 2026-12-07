@@ -125,6 +125,17 @@
     "workstation": "Workstation",
     "yesContinue": "Yes, continue"
   },
+  "paramsForm": {
+    "argsSection": "Arguments",
+    "envSection": "Environment variables (hidden, sent only when run)",
+    "example": "e.g. {value}",
+    "help": "Filled values are added when you run, replacing manual entries with the same name.",
+    "hideValue": "Hide {name}",
+    "required": "required",
+    "requiredError": "Please fill in {name}",
+    "showValue": "Show {name}",
+    "title": "Parameter form"
+  },
   "patchPolicy": {
     "action": "Action",
     "always": "Always",

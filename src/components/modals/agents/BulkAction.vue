@@ -10,7 +10,7 @@
           }}</q-tooltip>
         </q-btn>
       </q-bar>
-      <q-form @submit.prevent="submit">
+      <q-form greedy @submit.prevent="submit">
         <q-card-section>
           <p>{{ $t("agentModals.bulkAction.chooseTarget") }}</p>
           <q-option-group
@@ -109,6 +109,18 @@
             </template>
           </tactical-dropdown>
         </q-card-section>
+        <q-card-section
+          v-if="mode === 'script' && parsedSyntax"
+          class="q-pt-none"
+        >
+          <script-params-form
+            :key="state.script"
+            ref="paramsForm"
+            :parsed="parsedSyntax"
+            :args="state.args"
+            :env-vars="state.env_vars"
+          />
+        </q-card-section>
         <q-card-section v-if="mode === 'script'" class="q-pt-none">
           <tactical-dropdown
             v-model="state.args"
@@ -120,7 +132,7 @@
             input-debounce="0"
             new-value-mode="add"
           >
-            <template v-if="syntax" v-slot:hint>
+            <template v-if="syntax && !parsedSyntax" v-slot:hint>
               <span style="white-space: pre-line">{{ syntax }}</span>
             </template>
           </tactical-dropdown>
@@ -175,7 +187,9 @@
             v-model="state.run_as_user"
             :label="$t('agentModals.shared.runAsUser')"
           >
-            <q-tooltip>{{ $t("agentModals.shared.runAsUserTooltip") }}</q-tooltip>
+            <q-tooltip>{{
+              $t("agentModals.shared.runAsUserTooltip")
+            }}</q-tooltip>
           </q-checkbox>
         </q-card-section>
 
@@ -288,6 +302,7 @@ import { t } from "@/i18n";
 
 // ui imports
 import TacticalDropdown from "@/components/ui/TacticalDropdown.vue";
+import ScriptParamsForm from "@/components/scripts/ScriptParamsForm.vue";
 
 // static data
 const monTypeOptions = [
@@ -317,7 +332,7 @@ const patchModeOptions = [
 
 export default defineComponent({
   name: "BulkAction",
-  components: { TacticalDropdown },
+  components: { TacticalDropdown, ScriptParamsForm },
   emits: [...useDialogPluginComponent.emits],
   props: {
     mode: !String,
@@ -359,6 +374,7 @@ export default defineComponent({
       defaultArgs,
       defaultEnvVars,
       syntax,
+      parsedSyntax,
       link,
       getScriptOptions,
     } = useScriptDropdown();
@@ -396,6 +412,7 @@ export default defineComponent({
     });
     const loading = ref(false);
     const collector = ref(false);
+    const paramsForm = ref(null);
 
     // prefill selected agents; set before the target watcher is registered
     // so its reset (which only fires on later changes) doesn't clear them
@@ -434,7 +451,11 @@ export default defineComponent({
       loading.value = true;
 
       try {
-        const data = await runBulkAction(state);
+        // form values are merged into a copy only, never into the visible fields
+        const data = await runBulkAction({
+          ...state,
+          ...paramsForm.value?.apply(state.args, state.env_vars),
+        });
         notifySuccess(data);
         onDialogHide();
       } catch (e) {}
@@ -485,6 +506,8 @@ export default defineComponent({
       targetOptions,
       patchModeOptions,
       syntax,
+      parsedSyntax,
+      paramsForm,
 
       //computed
       modalTitle,

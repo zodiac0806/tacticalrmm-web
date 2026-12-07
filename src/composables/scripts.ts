@@ -5,6 +5,7 @@ import {
   formatScriptOptions,
   removeExtraOptionCategories,
 } from "@/utils/format";
+import { parseScriptSyntax } from "@/utils/scriptSyntax";
 import type { Script } from "@/types/scripts";
 import { AgentPlatformType } from "@/types/agents";
 
@@ -29,6 +30,7 @@ export function useScriptDropdown(opts?: useScriptDropdownParams) {
   const scriptName = ref("");
   const syntax = ref<string | undefined>("");
   const link = ref<string | undefined>("");
+  const shell = ref<string | undefined>("");
   const plat = ref<AgentPlatformType | undefined>(opts?.plat);
   const baseUrl =
     "https://github.com/amidaware/community-scripts/blob/main/scripts/";
@@ -56,6 +58,7 @@ export function useScriptDropdown(opts?: useScriptDropdownParams) {
         defaultArgs.value = tmpScript.args;
         defaultEnvVars.value = tmpScript.env_vars;
         syntax.value = tmpScript.syntax;
+        shell.value = tmpScript.shell;
         scriptName.value = tmpScript.label;
         link.value =
           tmpScript.script_type === "builtin"
@@ -64,6 +67,11 @@ export function useScriptDropdown(opts?: useScriptDropdownParams) {
       }
     }
   });
+
+  // argument form built from the syntax text; quoting rules are PowerShell's
+  const parsedSyntax = computed(() =>
+    shell.value === "powershell" ? parseScriptSyntax(syntax.value) : null,
+  );
 
   // vuex show community scripts
   const store = useStore();
@@ -105,6 +113,7 @@ export function useScriptDropdown(opts?: useScriptDropdownParams) {
     defaultEnvVars.value = [];
     script.value = undefined;
     syntax.value = "";
+    shell.value = "";
     link.value = "";
   }
 
@@ -118,6 +127,7 @@ export function useScriptDropdown(opts?: useScriptDropdownParams) {
     defaultEnvVars,
     scriptName,
     syntax,
+    parsedSyntax,
     link,
     plat,
 
