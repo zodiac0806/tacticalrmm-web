@@ -1,5 +1,5 @@
 {
-  "fast": "npm run lint -- --max-warnings=0 && npm run check:i18n",
-  "full": "npm run lint -- --max-warnings=0 && npm run check:i18n && npx quasar build",
-  "doneWhen": "full 全綠（lint、check:i18n、quasar build）"
+  "fast": "npm run lint -- --max-warnings=0 && npm run check:i18n && npm test",
+  "full": "npm run lint -- --max-warnings=0 && npm run check:i18n && npm test && npx quasar build",
+  "doneWhen": "full 全綠（lint、check:i18n、test、quasar build）"
 }

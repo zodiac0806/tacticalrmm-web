@@ -125,6 +125,17 @@
     "workstation": "工作站",
     "yesContinue": "是，繼續"
   },
+  "paramsForm": {
+    "argsSection": "引數",
+    "envSection": "環境變數（遮蔽顯示，只在執行時送出）",
+    "example": "例：{value}",
+    "help": "填好的值會在執行時自動帶入，並取代下方手動欄位中的同名項目。",
+    "hideValue": "隱藏 {name}",
+    "required": "必填",
+    "requiredError": "請填寫 {name}",
+    "showValue": "顯示 {name}",
+    "title": "參數輔助表單"
+  },
   "patchPolicy": {
     "action": "動作",
     "always": "一律",

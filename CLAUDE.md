@@ -14,6 +14,6 @@
 - 不移除或繞過授權／贊助相關功能（`src/ee` 只翻譯不動邏輯）。
 
 ## 驗證（`.claude/check.json`）
-- fast：`npm run lint -- --max-warnings=0`、`npm run check:i18n`
+- fast：`npm run lint -- --max-warnings=0`、`npm run check:i18n`、`npm test`（Node ≥23.6）
 - full：fast ＋ `npx quasar build`
 - `node scripts/check-i18n.mjs --locale zh-TW` 可只檢查單一語系。
