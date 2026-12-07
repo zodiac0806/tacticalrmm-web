@@ -17,3 +17,8 @@
 - fast：`npm run lint -- --max-warnings=0`、`npm run check:i18n`
 - full：fast ＋ `npx quasar build`
 - `node scripts/check-i18n.mjs --locale zh-TW` 可只檢查單一語系。
+
+## 上游升級流程
+- `.github/workflows/upstream-watch.yml` 每天比對上游 `amidaware/tacticalrmm-web` 最新 release 與本 repo 最新 `v<基準>-zhtw.<n>` tag；上游較新就在 runner 上試合併（不 push），開 issue「上游前端 <新版> 已發布，繁中版需要升級」，內附 compare 連結、衝突檔、缺漏 key 與疑似未走 `$t` 的新字串。權限只有 `contents: read`、`issues: write`，用內建 `GITHUB_TOKEN`。
+- 收到 issue 後：`git fetch upstream tag <新版>` → merge／rebase 解衝突 → 補 en-US／zh-TW 新字串（`node scripts/check-i18n.mjs --report --diff-base <合併前 sha>` 可列清單）→ full 檢查 → PR 到 `zodiac0806/tacticalrmm-web` → 打 tag `v<新版>-zhtw.1` → 在 .195 執行 `zhtw-site.sh --tag v<新版>-zhtw.1`。
+- 邏輯在 `scripts/upstream-watch.mjs`，測試 `npm run test:scripts`。fork 的排程 workflow 在 repo 60 天無活動後會被 GitHub 停用，需到 Actions 頁手動重新啟用。

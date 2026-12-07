@@ -1,0 +1,84 @@
+name: Upstream Watch
+
+# Daily check whether amidaware/tacticalrmm-web has a newer release than this
+# fork's latest `v<base>-zhtw.<n>` tag. If so, try a merge on the runner (nothing
+# is pushed) and open ONE issue with the upgrade checklist.
+# Note: GitHub disables scheduled workflows in a fork after 60 days without
+# repo activity; re-enable it in the Actions tab (or push any commit).
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Decide whether a new upstream release needs an issue
+        id: decide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          up=$(gh api repos/amidaware/tacticalrmm-web/releases/latest --jq .tag_name)
+          echo "latest upstream release: $up"
+          git tag -l > "$RUNNER_TEMP/local-tags.txt"
+          gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json title --jq '.[].title' > "$RUNNER_TEMP/issues.txt"
+          node scripts/upstream-watch.mjs decide --upstream "$up" \
+            --local-tags "$RUNNER_TEMP/local-tags.txt" --issues "$RUNNER_TEMP/issues.txt" \
+            --out "$RUNNER_TEMP/decision.json"
+          echo "title=$(node -p "require(process.argv[1]).title || ''" "$RUNNER_TEMP/decision.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Trial merge (local only, never pushed)
+        if: steps.decide.outputs.action == 'create'
+        id: merge
+        env:
+          VERSION: ${{ steps.decide.outputs.version }}
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/amidaware/tacticalrmm-web.git
+          git fetch --no-tags upstream tag "$VERSION"
+          node scripts/upstream-watch.mjs trial-merge --upstream "$VERSION" --out "$RUNNER_TEMP/merge.json"
+
+      - uses: actions/setup-node@v4
+        if: steps.merge.outputs.conflict == 'false' && steps.merge.outputs.merge_error == 'false'
+        with:
+          node-version: "24.22.2"
+
+      # Upstream code is untrusted here: no lifecycle scripts, no token in env.
+      - name: Install dependencies and run i18n report
+        if: steps.merge.outputs.conflict == 'false' && steps.merge.outputs.merge_error == 'false'
+        env:
+          BASE_SHA: ${{ steps.merge.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/check-i18n.mjs --report --diff-base "$BASE_SHA" > "$RUNNER_TEMP/report.md"
+
+      - name: Open the upgrade issue
+        if: steps.decide.outputs.action == 'create'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.decide.outputs.version }}
+          LOCAL_BASE: ${{ steps.decide.outputs.local_base }}
+          TITLE: ${{ steps.decide.outputs.title }}
+        run: |
+          set -euo pipefail
+          node scripts/upstream-watch.mjs body --upstream "$VERSION" --local-base "$LOCAL_BASE" \
+            --merge "$RUNNER_TEMP/merge.json" --report "$RUNNER_TEMP/report.md" --out "$RUNNER_TEMP/body.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
