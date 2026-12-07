@@ -624,6 +624,11 @@ import {
   removeScript,
 } from "@/api/scripts";
 import { capitalize, truncateText } from "@/utils/format";
+import {
+  sortScriptCategories,
+  compareScripts,
+  compareFavoriteRows,
+} from "@/utils/scriptSort";
 import { notifySuccess } from "@/utils/notify";
 import { t } from "@/i18n";
 
@@ -643,6 +648,7 @@ const columns = [
     field: "favorite",
     align: "left",
     sortable: true,
+    sort: (a, b, rowA, rowB) => compareFavoriteRows(rowA, rowB),
   },
   {
     name: "shell",
@@ -835,22 +841,14 @@ export default {
         // add Unassigned category
         categoriesTemp.push("Unassigned");
 
-        const sortedCategories = categoriesTemp.sort();
+        const sortedCategories = sortScriptCategories(
+          categoriesTemp,
+          scriptsTemp,
+          "Unassigned",
+        );
 
-        // sort by name property
-        const sortedScripts = scriptsTemp.sort(function (a, b) {
-          const nameA = a.name.toUpperCase();
-          const nameB = b.name.toUpperCase();
-
-          if (nameA < nameB) {
-            return -1;
-          }
-          if (nameA > nameB) {
-            return 1;
-          }
-          // names must be equal
-          return 0;
-        });
+        // custom scripts first, then by name
+        const sortedScripts = scriptsTemp.sort(compareScripts);
 
         sortedCategories.forEach((category) => {
           let temp = {
