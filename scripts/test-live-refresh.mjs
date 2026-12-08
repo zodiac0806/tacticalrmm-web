@@ -56,3 +56,14 @@ test("never runs more than the concurrency limit", async () => {
   });
   assert.equal(peak, 5);
 });
+
+test("checks already running is not reported as a failure", async () => {
+  const result = await liveRefreshAgents([{ agent_id: "a", hostname: "a" }], {
+    ping: async () => ({ status: "online" }),
+    refreshInfo: async () => {},
+    runChecks: async () => {
+      throw { response: { data: "Checks are already running on a" } };
+    },
+  });
+  assert.deepEqual(result.failed, []);
+});

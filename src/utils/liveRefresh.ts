@@ -16,6 +16,12 @@ export interface LiveRefreshResult {
   failed: string[];
 }
 
+// 上一輪檢查還沒跑完時後端回錯誤，這不算更新失敗
+function isChecksBusy(error: unknown) {
+  const data = (error as { response?: { data?: unknown } })?.response?.data;
+  return String(data).startsWith("Checks are already running");
+}
+
 // 逐台即時確認；線上的才要求回報系統資訊並重跑檢查
 export async function liveRefreshAgents(
   agents: LiveAgent[],
@@ -37,7 +43,9 @@ export async function liveRefreshAgents(
       result.online.push(hostname);
       const outcomes = await Promise.allSettled([
         deps.refreshInfo(agent_id),
-        deps.runChecks(agent_id),
+        deps.runChecks(agent_id).catch((error) => {
+          if (!isChecksBusy(error)) throw error;
+        }),
       ]);
       if (outcomes.some((o) => o.status === "rejected"))
         result.failed.push(hostname);
