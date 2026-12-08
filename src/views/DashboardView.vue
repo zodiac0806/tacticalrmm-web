@@ -279,6 +279,28 @@
                 />
                 <q-tab name="mixed" :label="$t('dashboard.tabs.mixed')" />
               </q-tabs>
+              <q-btn
+                flat
+                dense
+                no-caps
+                color="primary"
+                icon="sync"
+                class="q-ml-md q-px-sm"
+                :label="$t('dashboard.liveRefresh.button')"
+                :loading="liveRefreshing"
+                @click="liveRefreshWorkstations"
+              >
+                <template v-slot:loading>
+                  <q-spinner class="on-left" />
+                  {{
+                    $t("dashboard.liveRefresh.progress", {
+                      done: liveRefreshDone,
+                      total: liveRefreshTotal,
+                    })
+                  }}
+                </template>
+                <q-tooltip>{{ $t("dashboard.liveRefresh.hint") }}</q-tooltip>
+              </q-btn>
               <q-space />
               <q-input
                 v-model="search"
@@ -500,6 +522,10 @@ import AlertTemplateAdd from "@/components/modals/alerts/AlertTemplateAdd.vue";
 import IntegrationsContextMenu from "@/components/ui/IntegrationsContextMenu.vue";
 
 import { removeClient, removeSite } from "@/api/clients";
+import { fetchAgents, refreshAgentWMI, sendAgentPing } from "@/api/agents";
+import { runAgentChecks } from "@/api/checks";
+import { liveRefreshAgents } from "@/utils/liveRefresh";
+import { notifySuccess, notifyWarning } from "@/utils/notify";
 
 export default {
   name: "DashboardView",
@@ -523,6 +549,9 @@ export default {
   mixins: [mixins],
   data() {
     return {
+      liveRefreshing: false,
+      liveRefreshDone: 0,
+      liveRefreshTotal: 0,
       showInstallAgentModal: false,
       sitePk: null,
       innerModel: (this.$q.screen.height - 82) / 2,
@@ -693,6 +722,51 @@ export default {
     },
   },
   methods: {
+    async liveRefreshWorkstations() {
+      this.liveRefreshing = true;
+      this.liveRefreshDone = 0;
+      this.liveRefreshTotal = 0;
+      // 個別電腦的錯誤彙整成一則通知，不逐台跳出
+      const quiet = { skipGlobalErrorNotify: true };
+      try {
+        // 不受目前分頁與用戶端樹篩選影響
+        const agents = await fetchAgents({ monitoring_type: "workstation" });
+        if (!agents) return;
+        this.liveRefreshTotal = agents.length;
+        const { online, offline, failed } = await liveRefreshAgents(
+          agents,
+          {
+            ping: (id) => sendAgentPing(id, {}, quiet),
+            refreshInfo: (id) => refreshAgentWMI(id, quiet),
+            runChecks: (id) => runAgentChecks(id, quiet),
+          },
+          (done) => (this.liveRefreshDone = done),
+        );
+        const lines = [
+          this.$t("dashboard.liveRefresh.summary", {
+            online: online.length,
+            offline: offline.length,
+          }),
+        ];
+        if (offline.length)
+          lines.push(
+            this.$t("dashboard.liveRefresh.offline", {
+              names: offline.join(", "),
+            }),
+          );
+        if (failed.length)
+          lines.push(
+            this.$t("dashboard.liveRefresh.failed", {
+              names: failed.join(", "),
+            }),
+          );
+        const notify = failed.length ? notifyWarning : notifySuccess;
+        notify(lines.join(" / "), 8000);
+        this.$store.dispatch("refreshDashboard");
+      } finally {
+        this.liveRefreshing = false;
+      }
+    },
     getTree() {
       this.$store.dispatch("loadTree");
     },

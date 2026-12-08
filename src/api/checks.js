@@ -36,7 +36,11 @@ export async function resetAllChecksStatus(agent_id) {
   return data;
 }
 
-export async function runAgentChecks(agent_id) {
-  const { data } = await axios.post(`${baseUrl}/${agent_id}/run/`);
+export async function runAgentChecks(agent_id, config = {}) {
+  const { data } = await axios.post(
+    `${baseUrl}/${agent_id}/run/`,
+    null,
+    config,
+  );
   return data;
 }

@@ -14,6 +14,14 @@
     "runChecks": "執行檢查",
     "reporting": "報表"
   },
+  "liveRefresh": {
+    "button": "即時更新工作站",
+    "hint": "立即連線所有工作站，更新系統資訊並重新執行檢查",
+    "progress": "更新中 {done}/{total}",
+    "summary": "工作站更新完成：線上 {online} 台，離線 {offline} 台",
+    "offline": "離線：{names}",
+    "failed": "更新失敗：{names}"
+  },
   "tabs": {
     "servers": "伺服器",
     "workstations": "工作站",
