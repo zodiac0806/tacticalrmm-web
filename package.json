@@ -9,7 +9,7 @@
     "lint": "eslint --ext .js,.ts,.vue ./",
     "format": "prettier --write \"**/*.{js,ts,vue,,html,md,json}\" --ignore-path .gitignore",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "test": "node --test scripts/test-script-syntax.mjs scripts/test-script-sort.mjs"
+    "test": "node --test scripts/test-script-syntax.mjs scripts/test-script-sort.mjs scripts/test-live-refresh.mjs"
   },
   "dependencies": {
     "@quasar/extras": "1.16.17",

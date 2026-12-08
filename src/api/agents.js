@@ -109,8 +109,12 @@ export async function sendAgentCommand(agent_id, payload) {
   return data;
 }
 
-export async function refreshAgentWMI(agent_id) {
-  const { data } = await axios.post(`${baseUrl}/${agent_id}/wmi/`);
+export async function refreshAgentWMI(agent_id, config = {}) {
+  const { data } = await axios.post(
+    `${baseUrl}/${agent_id}/wmi/`,
+    null,
+    config,
+  );
   return data;
 }
 
@@ -201,8 +205,9 @@ export async function sendAgentRecoverMesh(agent_id, params = {}) {
   return data;
 }
 
-export async function sendAgentPing(agent_id, params = {}) {
+export async function sendAgentPing(agent_id, params = {}, config = {}) {
   const { data } = await axios.get(`${baseUrl}/${agent_id}/ping/`, {
+    ...config,
     params: params,
   });
   return data;
