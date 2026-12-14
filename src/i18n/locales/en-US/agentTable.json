@@ -5,6 +5,10 @@
     "runScript": "Run Script",
     "sendCommand": "Send Command",
     "clear": "Clear Selection",
+    "wakeUp": "Wake-Up (WoL)",
+    "wakeSent": "Wake-on-LAN sent to {sent} agent(s)",
+    "wakePartial": "Wake-on-LAN sent: {sent}, failed: {failed}",
+    "wakeNoneOffline": "All selected agents are already online",
     "selectAll": "Select all in current list",
     "selectRow": "Select {hostname}"
   },
