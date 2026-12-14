@@ -52,6 +52,15 @@
           />
           <q-btn
             dense
+            unelevated
+            color="primary"
+            icon="power_settings_new"
+            :label="$t('agentTable.selection.wakeUp')"
+            :loading="waking"
+            @click="bulkWakeUp"
+          />
+          <q-btn
+            dense
             flat
             icon="close"
             :label="$t('agentTable.selection.clear')"
@@ -422,7 +431,12 @@ import EditAgent from "@/components/modals/agents/EditAgent.vue";
 import PendingActions from "@/components/logs/PendingActions.vue";
 import AgentActionMenu from "@/components/agents/AgentActionMenu.vue";
 import { runURLAction } from "@/api/core";
-import { runTakeControl, runRemoteBackground } from "@/api/agents";
+import {
+  runTakeControl,
+  runRemoteBackground,
+  wakeUpWOL,
+} from "@/api/agents";
+import { notifySuccess, notifyWarning } from "@/utils/notify";
 import BulkAction from "@/components/modals/agents/BulkAction.vue";
 
 export default {
@@ -436,6 +450,7 @@ export default {
   data() {
     return {
       selected: [],
+      waking: false,
       pagination: {
         rowsPerPage: 0,
         sortBy: "hostname",
@@ -467,6 +482,32 @@ export default {
           agents: this.selected.map((r) => r.agent_id),
         },
       });
+    },
+    async bulkWakeUp() {
+      const targets = this.selected.filter((r) => r.status !== "online");
+      if (targets.length === 0) {
+        notifyWarning(this.$t("agentTable.selection.wakeNoneOffline"));
+        return;
+      }
+      this.waking = true;
+      let sent = 0;
+      // one at a time: every call opens its own MeshCentral connection
+      for (const agent of targets) {
+        try {
+          await wakeUpWOL(agent.agent_id);
+          sent++;
+        } catch (e) {
+          // the axios interceptor already shows the server's error
+          console.error(e);
+        }
+      }
+      this.waking = false;
+      const counts = { sent, failed: targets.length - sent };
+      if (counts.failed === 0) {
+        notifySuccess(this.$t("agentTable.selection.wakeSent", counts));
+      } else {
+        notifyWarning(this.$t("agentTable.selection.wakePartial", counts));
+      }
     },
     filterTable(rows, terms, cols, cellValue) {
       const hiddenFields = [
